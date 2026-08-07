@@ -1,66 +1,71 @@
-import { createContext, useContext, useEffect, useState } from "react";
-import { decodeJwt } from "@/lib/jwt";
+import React, { createContext, useContext, useState, useEffect } from "react";
 
-// ✅ Define and Export the Role Type
-export type UserRole = "tenant" | "owner" | "admin";
-
-type User = {
+export interface User {
   id: number;
   email: string;
-  role: UserRole; // ✅ Apply strict typing here
-};
+  role: "admin" | "owner" | "tenant";
+}
 
-type AuthContextType = {
+interface AuthContextType {
   user: User | null;
+  token: string | null;
   isAuthenticated: boolean;
-  login: (data: { token: string; user: User }) => void;
+  login: (token: string, user: User) => void;
   logout: () => void;
-};
+}
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const [user, setUser] = useState<User | null>(null);
+  const [token, setToken] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const token = localStorage.getItem("access_token");
-    if (!token) return;
+    // Load session from localStorage on initial load
+    const storedToken = localStorage.getItem("zx_token");
+    const storedUser = localStorage.getItem("zx_user");
 
-    try {
-      const payload = decodeJwt(token);
-      // ✅ Validate or Cast the role from the token
-      if (payload && payload.role) {
-        setUser({
-          id: payload.id,
-          email: payload.email,
-          role: payload.role as UserRole, // Cast to specific type
-        });
+    if (storedToken && storedUser) {
+      try {
+        setToken(storedToken);
+        setUser(JSON.parse(storedUser));
+      } catch (e) {
+        console.error("Failed to parse stored user session", e);
+        localStorage.removeItem("zx_token");
+        localStorage.removeItem("zx_user");
       }
-    } catch (error) {
-      console.error("Failed to decode token", error);
-      localStorage.removeItem("access_token");
     }
+    setLoading(false);
   }, []);
 
-  const login = ({ token, user }: { token: string; user: User }) => {
-    localStorage.setItem("access_token", token);
-    setUser(user);
+  const login = (newToken: string, newUser: User) => {
+    setToken(newToken);
+    setUser(newUser);
+    localStorage.setItem("zx_token", newToken);
+    localStorage.setItem("zx_user", JSON.stringify(newUser));
   };
 
   const logout = () => {
-    localStorage.removeItem("access_token");
+    setToken(null);
     setUser(null);
+    localStorage.removeItem("zx_token");
+    localStorage.removeItem("zx_user");
   };
 
+  const isAuthenticated = !!token;
+
   return (
-    <AuthContext.Provider value={{ user, isAuthenticated: !!user, login, logout }}>
-      {children}
+    <AuthContext.Provider value={{ user, token, isAuthenticated, login, logout }}>
+      {!loading && children}
     </AuthContext.Provider>
   );
 };
 
 export const useAuth = () => {
-  const ctx = useContext(AuthContext);
-  if (!ctx) throw new Error("useAuth must be used inside AuthProvider");
-  return ctx;
+  const context = useContext(AuthContext);
+  if (context === undefined) {
+    throw new Error("useAuth must be used within an AuthProvider");
+  }
+  return context;
 };

@@ -7,39 +7,39 @@
 @layer base {
   :root {
     /* =========================================
-       DEFAULT THEME (INDIA) - Blue & Gold 
+       LUXURIOUS DARK BRINJAL PURPLE & GOLD THEME
        ========================================= */
     
-    /* ZameenX Design System - Trust & Luxury */
-    --background: 210 20% 98%;
-    --foreground: 222 47% 11%;
+    /* ZameenX Design System - Dark Aubergine & Gold */
+    --background: 280 45% 7%;
+    --foreground: 38 90% 96%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
+    --card: 280 35% 10%;
+    --card-foreground: 38 90% 98%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
+    --popover: 280 35% 10%;
+    --popover-foreground: 38 90% 98%;
 
-    /* Deep Navy - Trust & Professionalism */
-    --primary: 222 47% 11%;
-    --primary-foreground: 210 40% 98%;
+    /* Deep Brinjal Purple - Primary */
+    --primary: 280 45% 16%;
+    --primary-foreground: 38 90% 98%;
 
-    /* Warm Sand - Subtle secondary */
-    --secondary: 36 33% 95%;
-    --secondary-foreground: 222 47% 11%;
+    /* Soft Brinjal secondary tint */
+    --secondary: 280 30% 14%;
+    --secondary-foreground: 38 90% 96%;
 
-    --muted: 210 20% 96%;
-    --muted-foreground: 215 16% 47%;
+    --muted: 280 20% 12%;
+    --muted-foreground: 280 15% 65%;
 
-    /* Gold Accent - Luxury & Premium */
+    /* Gold Accent */
     --accent: 38 92% 50%;
-    --accent-foreground: 222 47% 11%;
+    --accent-foreground: 280 45% 7%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
+    --border: 280 25% 18%;
+    --input: 280 25% 18%;
     --ring: 38 92% 50%;
 
     --radius: 0.75rem;
@@ -49,83 +49,75 @@
     --gold-light: 43 96% 56%;
     --gold-dark: 32 88% 42%;
     
-    --navy: 222 47% 11%;
-    --navy-light: 217 33% 17%;
-    --navy-muted: 215 25% 27%;
+    --navy: 280 45% 16%;
+    --navy-light: 280 35% 24%;
+    --navy-muted: 280 20% 35%;
     
     --success: 142 76% 36%;
     --success-light: 142 69% 58%;
     
-    --slate-warm: 30 20% 98%;
+    --slate-warm: 280 30% 10%;
     
     /* Gradients */
-    --gradient-hero: linear-gradient(135deg, hsl(222, 56%, 11%) 0%, hsl(217, 79%, 29%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(280, 50%, 8%) 0%, hsl(280, 45% 18%) 100%);
     --gradient-gold: linear-gradient(135deg, hsl(38 92% 50%) 0%, hsl(43 96% 56%) 100%);
-    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(36 33% 98%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(280 35% 11%) 0%, hsl(280 35% 8%) 100%);
     
     /* Shadows */
-    --shadow-sm: 0 1px 2px 0 hsl(222 47% 11% / 0.05);
-    --shadow-md: 0 4px 6px -1px hsl(222 47% 11% / 0.1), 0 2px 4px -2px hsl(222 47% 11% / 0.1);
-    --shadow-lg: 0 10px 15px -3px hsl(222 47% 11% / 0.1), 0 4px 6px -4px hsl(222 47% 11% / 0.1);
-    --shadow-xl: 0 20px 25px -5px hsl(222 47% 11% / 0.1), 0 8px 10px -6px hsl(222 47% 11% / 0.1);
-    --shadow-gold: 0 4px 14px 0 hsl(38 92% 50% / 0.3);
+    --shadow-sm: 0 1px 2px 0 hsl(280 45% 7% / 0.5);
+    --shadow-md: 0 4px 6px -1px hsl(280 45% 7% / 0.5), 0 2px 4px -2px hsl(280 45% 7% / 0.5);
+    --shadow-lg: 0 10px 15px -3px hsl(280 45% 7% / 0.5), 0 4px 6px -4px hsl(280 45% 7% / 0.5);
+    --shadow-xl: 0 20px 25px -5px hsl(280 45% 7% / 0.5), 0 8px 10px -6px hsl(280 45% 7% / 0.5);
+    --shadow-gold: 0 4px 14px 0 hsl(38 92% 50% / 0.4);
 
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-background: 280 45% 7%;
+    --sidebar-foreground: 280 15% 75%;
+    --sidebar-primary: 38 92% 50%;
+    --sidebar-primary-foreground: 280 45% 7%;
+    --sidebar-accent: 280 30% 14%;
+    --sidebar-accent-foreground: 38 90% 96%;
+    --sidebar-border: 280 25% 18%;
+    --sidebar-ring: 38 92% 50%;
   }
 
-  /* =========================================
-     DUBAI THEME OVERRIDES 
-     (Must come AFTER :root to take precedence)
-     ========================================= */
+  /* Dubai Theme gets an even richer royal purple & gold */
   :root[data-theme="dubai"] {
-    /* Royal Purple - Primary */
-    --primary: 270 50% 20%; 
-    --primary-foreground: 210 40% 98%;
+    --primary: 285 55% 14%; 
+    --primary-foreground: 40 100% 96%;
     
-    /* Richer, Warmer Gold */
     --gold: 40 100% 50%;
     --accent: 40 100% 50%;
     --ring: 40 100% 50%;
     
-    /* Lighter Purple Tint for backgrounds */
-    --secondary: 270 30% 96%; 
-    --secondary-foreground: 270 50% 20%;
+    --secondary: 285 25% 91%; 
+    --secondary-foreground: 285 55% 14%;
     
-    /* Updated Gradients for Dubai */
-    --gradient-hero: linear-gradient(135deg, hsl(270, 80%, 20%) 0%, hsl(263, 30%, 30%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(285, 60%, 12%) 0%, hsl(280, 45%, 22%) 100%);
     --gradient-gold: linear-gradient(135deg, hsl(40 100% 50%) 0%, hsl(45 100% 60%) 100%);
     
-    /* Updated Shadows */
     --shadow-gold: 0 4px 14px 0 hsl(40 100% 50% / 0.4);
   }
 
   /* Dark Mode - Shared or Specific */
   .dark {
-    --background: 222 47% 6%;
-    --foreground: 210 40% 98%;
-    --card: 222 47% 9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222 47% 9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 38 92% 50%;
-    --primary-foreground: 222 47% 11%;
-    --secondary: 217 33% 17%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217 33% 17%;
-    --muted-foreground: 215 20% 65%;
+    --background: 280 45% 7%;
+    --foreground: 38 90% 96%;
+    --card: 280 35% 10%;
+    --card-foreground: 38 90% 98%;
+    --popover: 280 35% 10%;
+    --popover-foreground: 38 90% 98%;
+    --primary: 280 45% 16%;
+    --primary-foreground: 38 90% 98%;
+    --secondary: 280 30% 14%;
+    --secondary-foreground: 38 90% 96%;
+    --muted: 280 20% 12%;
+    --muted-foreground: 280 15% 65%;
     --accent: 38 92% 50%;
-    --accent-foreground: 222 47% 11%;
+    --accent-foreground: 280 45% 7%;
     --destructive: 0 63% 31%;
     --destructive-foreground: 210 40% 98%;
-    --border: 217 33% 17%;
-    --input: 217 33% 17%;
+    --border: 280 25% 18%;
+    --input: 280 25% 18%;
     --ring: 38 92% 50%;
   }
 }
@@ -149,6 +141,18 @@
     transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, background-image;
     transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
     transition-duration: 1s; /* UPDATED TO 1s */
+  }
+
+  input, textarea, select {
+    color: hsl(var(--foreground)) !important;
+    border-color: hsl(var(--border)) !important;
+  }
+  input::placeholder, textarea::placeholder {
+    color: hsl(var(--muted-foreground)) !important;
+  }
+  option {
+    background-color: hsl(var(--card)) !important;
+    color: hsl(var(--foreground)) !important;
   }
 }
 

@@ -1,11 +1,14 @@
 import { defineConfig } from '@mikro-orm/postgresql';
+import * as dotenv from 'dotenv';
+
+dotenv.config();
 
 export default defineConfig({
-  dbName: 'zameenx_dev',
-  host: 'localhost',
-  port: 5432,
-  user: 'harikirannaik',
-  password: '',
+  dbName: process.env.DB_NAME,
+  host: process.env.DB_HOST,
+  port: Number(process.env.DB_PORT),
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
   entities: ['dist/**/*.entity.js'],
   entitiesTs: ['src/**/*.entity.ts'],
   migrations: {

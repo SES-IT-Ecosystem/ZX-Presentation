@@ -80,15 +80,18 @@ export class PropertyService {
   }
 
   async findAll(userPayload: any): Promise<any> {
-    // 1. Find properties belonging to this specific owner
-    const properties = await this.repo.find({ 
-      owner: userPayload.id 
-    });
+    // 1. If admin, return all properties. Otherwise, return only owner's properties.
+    const query = userPayload.role === 'admin' ? {} : { owner: userPayload.id };
+    const properties = await this.repo.find(query, { populate: ['owner'] });
 
     // 2. Convert BigInt prices to strings to avoid JSON crash
     return properties.map(property => ({
       ...property,
       price: property.price.toString(),
+      owner: property.owner ? {
+        id: property.owner.id,
+        email: property.owner.email,
+      } : null,
     }));
   }
 

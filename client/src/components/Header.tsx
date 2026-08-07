@@ -1,43 +1,44 @@
 import { useState } from "react";
 import { motion, AnimatePresence, LayoutGroup } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Building2, Search } from "lucide-react"; // Added Search icon
+import { Menu, X, Building2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useNavigate, useLocation } from "react-router-dom";
-import { useDestination } from "@/context/DestinationContext";
+import { useDestination } from "@/context/DestinationContext"; // Import Hook
 import { useAuth } from "@/context/AuthContext";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const { destination, setDestination } = useDestination();
+  const { destination, setDestination } = useDestination(); // Use Hook
   const { user, isAuthenticated, logout } = useAuth();
+  
   const { toast } = useToast();
   const navigate = useNavigate();
   const location = useLocation();
 
-  const isHome = location.pathname === "/";
-
   const handleAction = (action: string) => {
     toast({
       title: "Coming Soon",
-      description: `${action} functionality is under development.`,
+      description: `${action} functionality is currently under development.`,
     });
   };
 
+  const isHome = location.pathname === "/";
+
   const handleNavClick = (target: string) => {
     setIsMenuOpen(false);
-
     if (target.startsWith("/")) {
       navigate(target);
       return;
     }
-
     if (target.startsWith("#")) {
       if (!isHome) {
         navigate(`/${target}`);
       } else {
-        const el = document.querySelector(target);
-        el?.scrollIntoView({ behavior: "smooth" });
+        const element = document.querySelector(target);
+        if (element) {
+          element.scrollIntoView({ behavior: "smooth" });
+        }
       }
     }
   };
@@ -46,9 +47,9 @@ const Header = () => {
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-lg border-b border-border/50">
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16 md:h-20">
-
           {/* Logo */}
-          <motion.div
+          <motion.div 
+            layout
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             className="flex items-center gap-2 cursor-pointer"
@@ -57,102 +58,124 @@ const Header = () => {
             <div className="w-10 h-10 rounded-xl gradient-gold flex items-center justify-center shadow-gold">
               <Building2 className="w-5 h-5 text-primary" />
             </div>
-            <span className="font-display text-xl md:text-2xl font-bold">
+            <span className="font-display text-xl md:text-2xl font-bold text-foreground">
               Zameen<span className="text-gold">X</span>
             </span>
           </motion.div>
 
-          {/* Desktop Navigation */}
+          {/* Desktop Navigation */} 
           <nav className="hidden lg:flex items-center gap-8">
-            <NavButton onClick={() => handleNavClick("/buy")} active={location.pathname === "/buy"}>Buy</NavButton>
-            
-            {/* ✅ UPDATED: Rent now points to Marketplace */}
-            <NavButton 
-              onClick={() => handleNavClick("/marketplace")} 
-              active={location.pathname === "/marketplace"}
-            >
+            <NavButton onClick={() => handleNavClick("/buy")} active={location.pathname === "/buy"}>
+              Buy
+            </NavButton>
+            <NavButton onClick={() => handleNavClick("/rent")} active={location.pathname === "/rent"}>
               Rent
             </NavButton>
-
-            <NavButton onClick={() => handleNavClick("/sell")} active={location.pathname === "/sell"}>Sell</NavButton>
-            <NavButton onClick={() => handleNavClick("/lease")} active={location.pathname === "/lease"}>Lease</NavButton>
+            <NavButton onClick={() => handleNavClick("/sell")} active={location.pathname === "/sell"}>
+              Sell
+            </NavButton>
+            <NavButton onClick={() => handleNavClick("/lease")} active={location.pathname === "/lease"}>
+              Lease
+            </NavButton>
             <NavButton onClick={() => handleNavClick("#how-it-works")}>How it Works</NavButton>
+            {user?.role === "owner" && (
+              <NavButton onClick={() => handleNavClick("/owner/dashboard")} active={location.pathname === "/owner/dashboard"}>
+                Dashboard
+              </NavButton>
+            )}
+            {user?.role === "tenant" && (
+              <NavButton onClick={() => handleNavClick("/tenant/dashboard")} active={location.pathname === "/tenant/dashboard"}>
+                Dashboard
+              </NavButton>
+            )}
+            {user?.role === "admin" && (
+              <NavButton onClick={() => handleNavClick("/admin/dashboard")} active={location.pathname === "/admin/dashboard"}>
+                Dashboard
+              </NavButton>
+            )}
           </nav>
 
-          {/* Destination + Auth (Desktop) */}
+          {/* Destination Toggle & CTA */}
           <LayoutGroup>
             <div className="hidden md:flex items-center gap-4">
-
-              {/* ✅ NEW: Find Homes Button */}
-              <Button 
-                variant="default" 
-                size="sm" 
-                className="bg-green-600 hover:bg-green-700 text-white"
-                onClick={() => navigate("/marketplace")}
-              >
-                <Search className="w-4 h-4 mr-2" /> Find Homes
-              </Button>
-
-              <AnimatePresence>
+              <AnimatePresence mode="popLayout" initial={false}>
                 {!isHome && (
                   <motion.div
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.9 }}
-                    className="flex items-center bg-secondary rounded-full p-1"
+                    layout
+                    initial={{ width: 0, opacity: 0, scale: 0.8 }}
+                    animate={{ width: "auto", opacity: 1, scale: 1 }}
+                    exit={{ width: 0, opacity: 0, scale: 0.8 }}
+                    transition={{ 
+                      type: "spring", 
+                      stiffness: 400, 
+                      damping: 30,
+                      opacity: { duration: 0.2 } 
+                    }}
+                    className="overflow-hidden whitespace-nowrap origin-right"
                   >
-                    <DestinationButton
-                      active={destination === "india"}
-                      onClick={() => setDestination("india")}
-                      label="India"
-                      flag="🇮🇳"
-                    />
-                    <DestinationButton
-                      active={destination === "dubai"}
-                      onClick={() => setDestination("dubai")}
-                      label="Dubai"
-                      flag="🇦🇪"
-                    />
+                    <div className="flex items-center bg-secondary rounded-full p-1">
+                      <button
+                        onClick={() => setDestination("india")}
+                        className={`px-4 py-2 rounded-full text-sm font-medium transition-colors duration-300 flex items-center gap-2 ${
+                          destination === "india"
+                            ? "bg-primary text-primary-foreground shadow-sm"
+                            : "text-muted-foreground hover:text-foreground"
+                        }`}
+                      >
+                        <span className="text-lg">🇮🇳</span>
+                        India
+                      </button>
+                      <button
+                        onClick={() => setDestination("dubai")}
+                        className={`px-4 py-2 rounded-full text-sm font-medium transition-colors duration-300 flex items-center gap-2 ${
+                          destination === "dubai"
+                            ? "bg-primary text-primary-foreground shadow-sm"
+                            : "text-muted-foreground hover:text-foreground"
+                        }`}
+                      >
+                        <span className="text-lg">🇦🇪</span>
+                        Dubai
+                      </button>
+                    </div>
                   </motion.div>
                 )}
               </AnimatePresence>
 
-              {!isAuthenticated ? (
-                <Button variant="outline" size="sm" onClick={() => navigate("/login")}>
-                  Log in
-                </Button>
-              ) : (
-                <>
-                  <Button variant="outline" size="sm" onClick={() => navigate("/profile")}>
-                    Hi, {user?.email.split("@")[0]}
-                  </Button>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => {
-                      logout();
-                      navigate("/");
-                    }}
-                  >
-                    Logout
-                  </Button>
-                </>
-              )}
-              
-              {isAuthenticated && user?.role === "owner" && (
-                <Button variant="outline" size="sm" onClick={() => navigate("/owner")}>
-                  Owner Dashboard
-                </Button>
-              )}
+              <motion.div layout className="flex gap-4 items-center">
+                {isAuthenticated ? (
+                  <>
+                    <div className="text-xs text-muted-foreground flex flex-col items-end">
+                      <span className="font-medium text-foreground">{user?.email}</span>
+                      <span className="text-[10px] text-gold uppercase font-semibold">{user?.role}</span>
+                    </div>
+                    <Button variant="outline" size="sm" onClick={() => { logout(); navigate("/"); }}>
+                      Log out
+                    </Button>
+                  </>
+                ) : (
+                  <>
+                    <Button variant="outline" size="sm" onClick={() => navigate("/login")}>
+                      Log in
+                    </Button>
+                    <Button variant="gold" size="sm" onClick={() => handleAction("Get Started")}>
+                      Get Started
+                    </Button>
+                  </>
+                )}
+              </motion.div>
             </div>
           </LayoutGroup>
 
-          {/* Mobile Menu Toggle */}
+          {/* Mobile Menu Button */}
           <button
-            className="lg:hidden p-2 rounded-lg hover:bg-secondary"
+            className="lg:hidden p-2 rounded-lg hover:bg-secondary transition-colors"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
           >
-            {isMenuOpen ? <X /> : <Menu />}
+            {isMenuOpen ? (
+              <X className="w-6 h-6 text-foreground" />
+            ) : (
+              <Menu className="w-6 h-6 text-foreground" />
+            )}
           </button>
         </div>
       </div>
@@ -164,43 +187,75 @@ const Header = () => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden bg-background border-t"
+            className="lg:hidden bg-background border-t border-border"
           >
             <div className="container mx-auto px-4 py-6 space-y-4">
-
               <nav className="flex flex-col gap-2">
                 <MobileNavButton onClick={() => handleNavClick("/buy")}>Buy</MobileNavButton>
-                
-                {/* ✅ UPDATED Mobile Rent Link */}
-                <MobileNavButton onClick={() => handleNavClick("/marketplace")}>Rent (Find Homes)</MobileNavButton>
-                
+                <MobileNavButton onClick={() => handleNavClick("/rent")}>Rent</MobileNavButton>
                 <MobileNavButton onClick={() => handleNavClick("/sell")}>Sell</MobileNavButton>
                 <MobileNavButton onClick={() => handleNavClick("/lease")}>Lease</MobileNavButton>
                 <MobileNavButton onClick={() => handleNavClick("#how-it-works")}>How it Works</MobileNavButton>
+                {user?.role === "owner" && (
+                  <MobileNavButton onClick={() => handleNavClick("/owner/dashboard")}>Dashboard</MobileNavButton>
+                )}
+                {user?.role === "tenant" && (
+                  <MobileNavButton onClick={() => handleNavClick("/tenant/dashboard")}>Dashboard</MobileNavButton>
+                )}
+                {user?.role === "admin" && (
+                  <MobileNavButton onClick={() => handleNavClick("/admin/dashboard")}>Dashboard</MobileNavButton>
+                )}
               </nav>
 
-              {!isAuthenticated ? (
-                <>
-                  <Button className="w-full" onClick={() => navigate("/login")}>Log in</Button>
-                  <Button variant="gold" className="w-full" onClick={() => handleAction("Get Started")}>
-                    Get Started
-                  </Button>
-                </>
-              ) : (
-                <div className="pt-4 border-t space-y-2">
-                  <MobileNavButton onClick={() => navigate("/profile")}>Profile</MobileNavButton>
-                  <MobileNavButton onClick={() => navigate("/marketplace")}>Marketplace</MobileNavButton>
-                  <MobileNavButton
-                    onClick={() => {
-                      logout();
-                      navigate("/");
-                    }}
+              {!isHome && (
+                <div className="flex items-center bg-secondary rounded-full p-1 w-fit">
+                  <button
+                    onClick={() => setDestination("india")}
+                    className={`px-4 py-2 rounded-full text-sm font-medium transition-colors duration-300 flex items-center gap-2 ${
+                      destination === "india"
+                        ? "bg-primary text-primary-foreground shadow-sm"
+                        : "text-muted-foreground hover:text-foreground"
+                    }`}
                   >
-                    Logout
-                  </MobileNavButton>
+                    <span className="text-lg">🇮🇳</span>
+                    India
+                  </button>
+                  <button
+                    onClick={() => setDestination("dubai")}
+                    className={`px-4 py-2 rounded-full text-sm font-medium transition-colors duration-300 flex items-center gap-2 ${
+                      destination === "dubai"
+                        ? "bg-primary text-primary-foreground shadow-sm"
+                        : "text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    <span className="text-lg">🇦🇪</span>
+                    Dubai
+                  </button>
                 </div>
               )}
 
+              <div className="flex flex-col gap-3 pt-4">
+                {isAuthenticated ? (
+                  <>
+                    <div className="text-sm text-foreground px-4 py-2 bg-secondary/50 rounded-lg">
+                      <div className="font-semibold">{user?.email}</div>
+                      <div className="text-xs text-gold uppercase">{user?.role}</div>
+                    </div>
+                    <Button variant="outline" className="w-full" onClick={() => { logout(); setIsMenuOpen(false); navigate("/"); }}>
+                      Log out
+                    </Button>
+                  </>
+                ) : (
+                  <>
+                    <Button variant="outline" className="w-full" onClick={() => navigate("/login")}>
+                      Log in
+                    </Button>
+                    <Button variant="gold" className="w-full" onClick={() => handleAction("Get Started")}>
+                      Get Started
+                    </Button>
+                  </>
+                )}
+              </div>
             </div>
           </motion.div>
         )}
@@ -209,69 +264,30 @@ const Header = () => {
   );
 };
 
-/* ----------------- Helpers (Unchanged) ----------------- */
-
-const NavButton = ({
-  onClick,
-  children,
-  active,
-}: {
-  onClick: () => void;
-  children: React.ReactNode;
-  active?: boolean;
-}) => (
-  <button
-    onClick={onClick}
-    className={`relative text-sm font-medium ${
-      active ? "text-foreground" : "text-muted-foreground hover:text-foreground"
-    }`}
-  >
-    {children}
-    <span
-      className={`absolute -bottom-1 left-0 h-0.5 bg-gold transition-all ${
-        active ? "w-full" : "w-0 group-hover:w-full"
+// ... NavButton and MobileNavButton components remain the same ...
+const NavButton = ({ onClick, children, active }: { onClick: () => void; children: React.ReactNode; active?: boolean }) => {
+  return (
+    <button
+      onClick={onClick}
+      className={`text-sm font-medium transition-colors relative group cursor-pointer ${
+        active ? "text-foreground font-semibold" : "text-muted-foreground hover:text-foreground"
       }`}
-    />
-  </button>
-);
+    >
+      {children}
+      <span className={`absolute -bottom-1 left-0 h-0.5 bg-gold transition-all duration-300 ${active ? "w-full" : "w-0 group-hover:w-full"}`} />
+    </button>
+  );
+};
 
-const MobileNavButton = ({
-  onClick,
-  children,
-}: {
-  onClick: () => void;
-  children: React.ReactNode;
-}) => (
-  <button
-    onClick={onClick}
-    className="w-full text-left px-4 py-3 rounded-lg hover:bg-secondary"
-  >
-    {children}
-  </button>
-);
-
-const DestinationButton = ({
-  active,
-  onClick,
-  label,
-  flag,
-}: {
-  active: boolean;
-  onClick: () => void;
-  label: string;
-  flag: string;
-}) => (
-  <button
-    onClick={onClick}
-    className={`px-4 py-2 rounded-full text-sm flex items-center gap-2 ${
-      active
-        ? "bg-primary text-primary-foreground"
-        : "text-muted-foreground hover:text-foreground"
-    }`}
-  >
-    <span>{flag}</span>
-    {label}
-  </button>
-);
+const MobileNavButton = ({ onClick, children }: { onClick: () => void; children: React.ReactNode }) => {
+  return (
+    <button
+      onClick={onClick}
+      className="w-full text-left px-4 py-3 text-base font-medium text-foreground hover:bg-secondary rounded-lg transition-colors cursor-pointer"
+    >
+      {children}
+    </button>
+  );
+};
 
 export default Header;

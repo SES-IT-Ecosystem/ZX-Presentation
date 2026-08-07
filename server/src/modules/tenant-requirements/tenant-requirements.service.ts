@@ -56,11 +56,21 @@ export class TenantRequirementsService {
   }
 
   async findAll(userPayload: any): Promise<any> {
+    const filter = userPayload.role === 'admin' ? {} : { user: userPayload.id };
     const requirements = await this.repo.find(
-      { user: userPayload.id },
-      { orderBy: { created_at: 'DESC' } }
+      filter,
+      { 
+        orderBy: { created_at: 'DESC' },
+        populate: ['user']
+      }
     );
-    return requirements.map(req => this.mapToResponse(req));
+    return requirements.map(req => ({
+      ...this.mapToResponse(req),
+      user: req.user ? {
+        id: req.user.id,
+        email: req.user.email,
+      } : null,
+    }));
   }
 
   async findOneById(id: number, userPayload: any): Promise<any> {
