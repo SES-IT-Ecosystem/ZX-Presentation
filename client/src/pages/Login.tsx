@@ -212,7 +212,7 @@ const Login = () => {
               </Button>
             </form>
 
-            <div className="mt-6">
+            {/* <div className="mt-6">
               <div className="relative">
                 <div className="absolute inset-0 flex items-center">
                   <span className="w-full border-t border-border" />
@@ -237,17 +237,17 @@ const Login = () => {
                   Continue with Google
                 </Button>
               </div>
-            </div>
+            </div> */}
           </div>
 
-          <div className="bg-secondary/50 p-4 text-center border-t border-border/50">
+          {/* <div className="bg-secondary/50 p-4 text-center border-t border-border/50">
               <p className="text-sm text-muted-foreground">
                 Don't have an account?{" "}
                 <Link to="/register" className="text-gold font-medium hover:underline">
                   Register
                 </Link>
               </p>
-            </div>
+            </div> */}
           </div>
 
           <div className="text-center mt-6">
