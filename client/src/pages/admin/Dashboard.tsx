@@ -85,9 +85,9 @@ const AdminDashboard = () => {
     } catch (error) {
       console.warn("Backend users unavailable, loading simulated data:", error);
       setUsers([
-        { id: 1, email: "admin@zameenx.com", role: "admin", is_active: true, created_at: new Date().toISOString() },
-        { id: 2, email: "owner@zameenx.com", role: "owner", is_active: true, created_at: new Date().toISOString() },
-        { id: 3, email: "tenant@zameenx.com", role: "tenant", is_active: true, created_at: new Date().toISOString() },
+        { id: 1, email: "admin@JameenX.com", role: "admin", is_active: true, created_at: new Date().toISOString() },
+        { id: 2, email: "owner@JameenX.com", role: "owner", is_active: true, created_at: new Date().toISOString() },
+        { id: 3, email: "tenant@JameenX.com", role: "tenant", is_active: true, created_at: new Date().toISOString() },
       ]);
     } finally {
       setIsLoadingUsers(false);
@@ -118,7 +118,7 @@ const AdminDashboard = () => {
           location: "Dubai Marina, Dubai, UAE",
           price: "4500000",
           status: "available",
-          owner: { id: 2, email: "owner@zameenx.com" },
+          owner: { id: 2, email: "owner@JameenX.com" },
         },
         {
           id: 2,
@@ -127,7 +127,7 @@ const AdminDashboard = () => {
           location: "Downtown Dubai, Dubai, UAE",
           price: "2800000",
           status: "available",
-          owner: { id: 2, email: "owner@zameenx.com" },
+          owner: { id: 2, email: "owner@JameenX.com" },
         },
       ]);
     } finally {
@@ -159,7 +159,7 @@ const AdminDashboard = () => {
           budget_min: "5000",
           budget_max: "12000",
           preferred_locations: "Dubai Marina, Downtown Dubai",
-          user: { id: 3, email: "tenant@zameenx.com" },
+          user: { id: 3, email: "tenant@JameenX.com" },
           created_at: new Date().toISOString(),
         },
       ]);
@@ -182,7 +182,7 @@ const AdminDashboard = () => {
 
       <main className="flex-grow pt-24 pb-16">
         <div className="container mx-auto px-4">
-          
+
           {/* Header */}
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
             <div>
@@ -191,7 +191,7 @@ const AdminDashboard = () => {
                 <span className="text-sm font-semibold tracking-wider uppercase">System administration</span>
               </div>
               <h1 className="text-3xl font-display font-bold text-foreground">
-                ZameenX Admin Console
+                JameenX Admin Console
               </h1>
               <p className="text-muted-foreground text-sm">
                 Real-time monitoring and database management of users, listings, and tenant queries.
@@ -239,31 +239,28 @@ const AdminDashboard = () => {
           <div className="flex space-x-1 border-b border-border/40 mb-6">
             <button
               onClick={() => setActiveTab("users")}
-              className={`pb-3 px-4 text-sm font-semibold border-b-2 transition-all cursor-pointer ${
-                activeTab === "users"
+              className={`pb-3 px-4 text-sm font-semibold border-b-2 transition-all cursor-pointer ${activeTab === "users"
                   ? "border-gold text-foreground"
                   : "border-transparent text-muted-foreground hover:text-foreground"
-              }`}
+                }`}
             >
               Users database ({users.length})
             </button>
             <button
               onClick={() => setActiveTab("properties")}
-              className={`pb-3 px-4 text-sm font-semibold border-b-2 transition-all cursor-pointer ${
-                activeTab === "properties"
+              className={`pb-3 px-4 text-sm font-semibold border-b-2 transition-all cursor-pointer ${activeTab === "properties"
                   ? "border-gold text-foreground"
                   : "border-transparent text-muted-foreground hover:text-foreground"
-              }`}
+                }`}
             >
               Properties database ({properties.length})
             </button>
             <button
               onClick={() => setActiveTab("requirements")}
-              className={`pb-3 px-4 text-sm font-semibold border-b-2 transition-all cursor-pointer ${
-                activeTab === "requirements"
+              className={`pb-3 px-4 text-sm font-semibold border-b-2 transition-all cursor-pointer ${activeTab === "requirements"
                   ? "border-gold text-foreground"
                   : "border-transparent text-muted-foreground hover:text-foreground"
-              }`}
+                }`}
             >
               Tenant Requirements ({requirements.length})
             </button>
@@ -297,11 +294,10 @@ const AdminDashboard = () => {
                               {u.email}
                             </td>
                             <td className="py-3">
-                              <span className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase ${
-                                u.role === "admin" ? "bg-red-500/10 text-red-500 border border-red-500/20" :
-                                u.role === "owner" ? "bg-gold/10 text-gold border border-gold/20" :
-                                "bg-green-500/10 text-green-500 border border-green-500/20"
-                              }`}>
+                              <span className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase ${u.role === "admin" ? "bg-red-500/10 text-red-500 border border-red-500/20" :
+                                  u.role === "owner" ? "bg-gold/10 text-gold border border-gold/20" :
+                                    "bg-green-500/10 text-green-500 border border-green-500/20"
+                                }`}>
                                 {u.role}
                               </span>
                             </td>

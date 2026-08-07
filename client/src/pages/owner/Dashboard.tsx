@@ -172,11 +172,11 @@ const Dashboard = () => {
         ...payload,
         status: "available",
       } as any;
-      
+
       const updated = [newProperty, ...properties];
       setProperties(updated);
       localStorage.setItem(`zx_properties_${user?.id}`, JSON.stringify(updated));
-      
+
       toast({
         title: "Listed Locally (Demo Mode)",
         description: "Property was listed successfully in local sandbox.",
@@ -209,7 +209,7 @@ const Dashboard = () => {
 
       <main className="flex-grow pt-24 pb-16">
         <div className="container mx-auto px-4">
-          
+
           {/* Dashboard Header */}
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
             <div>
@@ -374,7 +374,7 @@ const Dashboard = () => {
               icon={Building2}
               title="Active Listings"
               value={activeListings}
-              description="Available on ZameenX platform"
+              description="Available on JameenX platform"
               accentColor="text-green-500"
               delay={0.1}
             />

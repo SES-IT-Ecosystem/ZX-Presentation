@@ -9,8 +9,8 @@
     /* =========================================
        LUXURIOUS DARK BRINJAL PURPLE & GOLD THEME
        ========================================= */
-    
-    /* ZameenX Design System - Dark Aubergine & Gold */
+
+    /* JameenX Design System - Dark Aubergine & Gold */
     --background: 280 45% 7%;
     --foreground: 38 90% 96%;
 
@@ -44,25 +44,25 @@
 
     --radius: 0.75rem;
 
-    /* Custom ZameenX tokens */
+    /* Custom JameenX tokens */
     --gold: 38 92% 50%;
     --gold-light: 43 96% 56%;
     --gold-dark: 32 88% 42%;
-    
+
     --navy: 280 45% 16%;
     --navy-light: 280 35% 24%;
     --navy-muted: 280 20% 35%;
-    
+
     --success: 142 76% 36%;
     --success-light: 142 69% 58%;
-    
+
     --slate-warm: 280 30% 10%;
-    
+
     /* Gradients */
     --gradient-hero: linear-gradient(135deg, hsl(280, 50%, 8%) 0%, hsl(280, 45% 18%) 100%);
     --gradient-gold: linear-gradient(135deg, hsl(38 92% 50%) 0%, hsl(43 96% 56%) 100%);
     --gradient-card: linear-gradient(180deg, hsl(280 35% 11%) 0%, hsl(280 35% 8%) 100%);
-    
+
     /* Shadows */
     --shadow-sm: 0 1px 2px 0 hsl(280 45% 7% / 0.5);
     --shadow-md: 0 4px 6px -1px hsl(280 45% 7% / 0.5), 0 2px 4px -2px hsl(280 45% 7% / 0.5);
@@ -82,19 +82,19 @@
 
   /* Dubai Theme gets an even richer royal purple & gold */
   :root[data-theme="dubai"] {
-    --primary: 285 55% 14%; 
+    --primary: 285 55% 14%;
     --primary-foreground: 40 100% 96%;
-    
+
     --gold: 40 100% 50%;
     --accent: 40 100% 50%;
     --ring: 40 100% 50%;
-    
-    --secondary: 285 25% 91%; 
+
+    --secondary: 285 25% 91%;
     --secondary-foreground: 285 55% 14%;
-    
+
     --gradient-hero: linear-gradient(135deg, hsl(285, 60%, 12%) 0%, hsl(280, 45%, 22%) 100%);
     --gradient-gold: linear-gradient(135deg, hsl(40 100% 50%) 0%, hsl(45 100% 60%) 100%);
-    
+
     --shadow-gold: 0 4px 14px 0 hsl(40 100% 50% / 0.4);
   }
 
@@ -132,24 +132,40 @@
     font-family: 'Inter', sans-serif;
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     font-family: 'Playfair Display', serif;
   }
-  
+
   /* Smooth Theme Transition - 1 Second Duration */
-  body, div, button, span, svg, section {
+  body,
+  div,
+  button,
+  span,
+  svg,
+  section {
     transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, background-image;
     transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-    transition-duration: 1s; /* UPDATED TO 1s */
+    transition-duration: 1s;
+    /* UPDATED TO 1s */
   }
 
-  input, textarea, select {
+  input,
+  textarea,
+  select {
     color: hsl(var(--foreground)) !important;
     border-color: hsl(var(--border)) !important;
   }
-  input::placeholder, textarea::placeholder {
+
+  input::placeholder,
+  textarea::placeholder {
     color: hsl(var(--muted-foreground)) !important;
   }
+
   option {
     background-color: hsl(var(--card)) !important;
     color: hsl(var(--foreground)) !important;
@@ -190,9 +206,12 @@
 }
 
 @keyframes float {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0px);
   }
+
   50% {
     transform: translateY(-20px);
   }

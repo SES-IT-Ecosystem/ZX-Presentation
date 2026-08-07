@@ -64,7 +64,7 @@ const HowItWorks = () => {
           className="text-center max-w-3xl mx-auto mb-16"
         >
           <span className="text-gold font-medium text-sm tracking-wider uppercase mb-2 block">
-            How ZameenX Works
+            How JameenX Works
           </span>
           <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
             A Smarter Way to Find <span className="text-gradient-gold">Property</span>
@@ -122,7 +122,7 @@ const HowItWorks = () => {
         >
           <div className="text-center mb-10">
             <h3 className="font-display text-2xl md:text-3xl font-bold text-primary-foreground mb-2">
-              Why ZameenX is Different
+              Why JameenX is Different
             </h3>
             <p className="text-primary-foreground/70">
               Built on trust, transparency, and technology

@@ -83,7 +83,7 @@ interface Requirement {
 const TenantDashboard = () => {
   const { token, user } = useAuth();
   const { toast } = useToast();
-  
+
   const [properties, setProperties] = useState<Property[]>([]);
   const [requirements, setRequirements] = useState<Requirement[]>([]);
   const [isLoadingProps, setIsLoadingProps] = useState(true);
@@ -154,7 +154,7 @@ const TenantDashboard = () => {
             area: 3200,
             description: "Breathtaking panoramic views of the marina, private pool, high-end marble finishings.",
             status: "available",
-            owner: { id: 999, email: "owner@zameenx.com" }
+            owner: { id: 999, email: "owner@JameenX.com" }
           },
           {
             id: 2,
@@ -166,7 +166,7 @@ const TenantDashboard = () => {
             area: 1750,
             description: "Just minutes away from the Dubai Mall and Burj Khalifa. Fully furnished with premium smart amenities.",
             status: "available",
-            owner: { id: 999, email: "owner@zameenx.com" }
+            owner: { id: 999, email: "owner@JameenX.com" }
           },
         ];
       }
@@ -270,7 +270,7 @@ const TenantDashboard = () => {
       }
     } catch (error) {
       console.warn("Backend unavailable, caching preference locally:", error);
-      
+
       const newReq: Requirement = {
         id: Date.now(),
         ...payload,
@@ -317,7 +317,7 @@ const TenantDashboard = () => {
 
       <main className="flex-grow pt-24 pb-16">
         <div className="container mx-auto px-4">
-          
+
           {/* Header */}
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
             <div>
@@ -519,21 +519,19 @@ const TenantDashboard = () => {
           <div className="flex space-x-1 border-b border-border/40 mb-8">
             <button
               onClick={() => setActiveTab("explore")}
-              className={`pb-3 px-4 text-sm font-semibold border-b-2 transition-all cursor-pointer ${
-                activeTab === "explore"
+              className={`pb-3 px-4 text-sm font-semibold border-b-2 transition-all cursor-pointer ${activeTab === "explore"
                   ? "border-gold text-foreground"
                   : "border-transparent text-muted-foreground hover:text-foreground"
-              }`}
+                }`}
             >
               Explore Listed Properties
             </button>
             <button
               onClick={() => setActiveTab("preferences")}
-              className={`pb-3 px-4 text-sm font-semibold border-b-2 transition-all cursor-pointer ${
-                activeTab === "preferences"
+              className={`pb-3 px-4 text-sm font-semibold border-b-2 transition-all cursor-pointer ${activeTab === "preferences"
                   ? "border-gold text-foreground"
                   : "border-transparent text-muted-foreground hover:text-foreground"
-              }`}
+                }`}
             >
               My Requirement Listings ({requirements.length})
             </button>
@@ -679,7 +677,7 @@ const TenantDashboard = () => {
                             onClick={() => {
                               toast({
                                 title: "Inquiry Sent",
-                                description: `Inquiry sent for ${property.title} to listing owner: ${property.owner?.email || "owner@zameenx.com"}`,
+                                description: `Inquiry sent for ${property.title} to listing owner: ${property.owner?.email || "owner@JameenX.com"}`,
                               });
                             }}
                           >

@@ -20,85 +20,35 @@ const Login = () => {
     e.preventDefault();
     setIsLoading(true);
 
-    try {
-      const response = await fetch("http://localhost:4000/auth/login", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ email, password }),
+    // Simulate database lookup purely on the frontend
+    const cleanEmail = email.trim().toLowerCase();
+    const cleanPassword = password.trim();
+
+    // Small delay to simulate API loading
+    await new Promise((resolve) => setTimeout(resolve, 800));
+
+    if (cleanEmail === "neha.khan@sesit.in" && cleanPassword === "defaultadmin") {
+      login("mock-jwt-token-admin", {
+        id: 1,
+        email: cleanEmail,
+        role: "admin",
       });
 
-      if (response.ok) {
-        const data = await response.json();
-        // data contains: { accessToken, user: { id, email, role } }
-        login(data.accessToken, data.user);
-        toast({
-          title: "Welcome back!",
-          description: "You have successfully logged in.",
-        });
+      toast({
+        title: "Logged in successfully",
+        description: "Welcome to the JameenX Admin Console.",
+      });
 
-        // Redirect based on role
-        if (data.user.role === "owner") {
-          navigate("/owner/dashboard");
-        } else if (data.user.role === "tenant") {
-          navigate("/tenant/dashboard");
-        } else if (data.user.role === "admin") {
-          navigate("/admin/dashboard");
-        } else {
-          navigate("/");
-        }
-      } else {
-        const errData = await response.json().catch(() => ({}));
-        throw new Error(errData.message || "Invalid credentials");
-      }
-    } catch (error: any) {
-      console.error("Backend login failed:", error);
-
-      // Resilient Fallback: Match simulated users if server is down or error occurs
-      let simulatedRole: "owner" | "tenant" | "admin" | null = null;
-      const cleanEmail = email.trim().toLowerCase();
-      const cleanPassword = password.trim();
-
-      if (cleanEmail === "owner@zameenx.com" && cleanPassword === "owner123") {
-        simulatedRole = "owner";
-      } else if (cleanEmail === "tenant@zameenx.com" && cleanPassword === "tenant123") {
-        simulatedRole = "tenant";
-      } else if (cleanEmail === "admin@zameenx.com" && cleanPassword === "admin123") {
-        simulatedRole = "admin";
-      }
-
-      if (simulatedRole) {
-        login("mock-jwt-token", {
-          id: 999,
-          email: cleanEmail,
-          role: simulatedRole,
-        });
-
-        toast({
-          title: "Logged in (Demo Mode)",
-          description: `Logged in successfully as ${simulatedRole}.`,
-        });
-
-        if (simulatedRole === "owner") {
-          navigate("/owner/dashboard");
-        } else if (simulatedRole === "tenant") {
-          navigate("/tenant/dashboard");
-        } else if (simulatedRole === "admin") {
-          navigate("/admin/dashboard");
-        } else {
-          navigate("/");
-        }
-      } else {
-        toast({
-          title: "Authentication Failed",
-          description: error.message || "Please check your credentials.",
-          variant: "destructive",
-        });
-      }
-    } finally {
-      setIsLoading(false);
+      // Redirect to the correct relative path
+      window.location.href = "/admin/dashboard";
+    } else {
+      toast({
+        title: "Authentication Failed",
+        description: "Invalid email or password. Only neha.khan@sesit.in is allowed.",
+        variant: "destructive",
+      });
     }
+    setIsLoading(false);
   };
 
   return (

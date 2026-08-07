@@ -11,7 +11,7 @@ const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { destination, setDestination } = useDestination(); // Use Hook
   const { user, isAuthenticated, logout } = useAuth();
-  
+
   const { toast } = useToast();
   const navigate = useNavigate();
   const location = useLocation();
@@ -48,7 +48,7 @@ const Header = () => {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
-          <motion.div 
+          <motion.div
             layout
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
@@ -59,11 +59,11 @@ const Header = () => {
               <Building2 className="w-5 h-5 text-primary" />
             </div>
             <span className="font-display text-xl md:text-2xl font-bold text-foreground">
-              Zameen<span className="text-gold">X</span>
+              Jameen<span className="text-gold">X</span>
             </span>
           </motion.div>
 
-          {/* Desktop Navigation */} 
+          {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-8">
             <NavButton onClick={() => handleNavClick("/buy")} active={location.pathname === "/buy"}>
               Buy
@@ -77,17 +77,7 @@ const Header = () => {
             <NavButton onClick={() => handleNavClick("/lease")} active={location.pathname === "/lease"}>
               Lease
             </NavButton>
-            <NavButton onClick={() => handleNavClick("#how-it-works")}>How it Works</NavButton>
-            {user?.role === "owner" && (
-              <NavButton onClick={() => handleNavClick("/owner/dashboard")} active={location.pathname === "/owner/dashboard"}>
-                Dashboard
-              </NavButton>
-            )}
-            {user?.role === "tenant" && (
-              <NavButton onClick={() => handleNavClick("/tenant/dashboard")} active={location.pathname === "/tenant/dashboard"}>
-                Dashboard
-              </NavButton>
-            )}
+
             {user?.role === "admin" && (
               <NavButton onClick={() => handleNavClick("/admin/dashboard")} active={location.pathname === "/admin/dashboard"}>
                 Dashboard
@@ -105,33 +95,31 @@ const Header = () => {
                     initial={{ width: 0, opacity: 0, scale: 0.8 }}
                     animate={{ width: "auto", opacity: 1, scale: 1 }}
                     exit={{ width: 0, opacity: 0, scale: 0.8 }}
-                    transition={{ 
-                      type: "spring", 
-                      stiffness: 400, 
+                    transition={{
+                      type: "spring",
+                      stiffness: 400,
                       damping: 30,
-                      opacity: { duration: 0.2 } 
+                      opacity: { duration: 0.2 }
                     }}
                     className="overflow-hidden whitespace-nowrap origin-right"
                   >
                     <div className="flex items-center bg-secondary rounded-full p-1">
                       <button
                         onClick={() => setDestination("india")}
-                        className={`px-4 py-2 rounded-full text-sm font-medium transition-colors duration-300 flex items-center gap-2 ${
-                          destination === "india"
-                            ? "bg-primary text-primary-foreground shadow-sm"
-                            : "text-muted-foreground hover:text-foreground"
-                        }`}
+                        className={`px-4 py-2 rounded-full text-sm font-medium transition-colors duration-300 flex items-center gap-2 ${destination === "india"
+                          ? "bg-primary text-primary-foreground shadow-sm"
+                          : "text-muted-foreground hover:text-foreground"
+                          }`}
                       >
                         <span className="text-lg">🇮🇳</span>
                         India
                       </button>
                       <button
                         onClick={() => setDestination("dubai")}
-                        className={`px-4 py-2 rounded-full text-sm font-medium transition-colors duration-300 flex items-center gap-2 ${
-                          destination === "dubai"
-                            ? "bg-primary text-primary-foreground shadow-sm"
-                            : "text-muted-foreground hover:text-foreground"
-                        }`}
+                        className={`px-4 py-2 rounded-full text-sm font-medium transition-colors duration-300 flex items-center gap-2 ${destination === "dubai"
+                          ? "bg-primary text-primary-foreground shadow-sm"
+                          : "text-muted-foreground hover:text-foreground"
+                          }`}
                       >
                         <span className="text-lg">🇦🇪</span>
                         Dubai
@@ -195,13 +183,7 @@ const Header = () => {
                 <MobileNavButton onClick={() => handleNavClick("/rent")}>Rent</MobileNavButton>
                 <MobileNavButton onClick={() => handleNavClick("/sell")}>Sell</MobileNavButton>
                 <MobileNavButton onClick={() => handleNavClick("/lease")}>Lease</MobileNavButton>
-                <MobileNavButton onClick={() => handleNavClick("#how-it-works")}>How it Works</MobileNavButton>
-                {user?.role === "owner" && (
-                  <MobileNavButton onClick={() => handleNavClick("/owner/dashboard")}>Dashboard</MobileNavButton>
-                )}
-                {user?.role === "tenant" && (
-                  <MobileNavButton onClick={() => handleNavClick("/tenant/dashboard")}>Dashboard</MobileNavButton>
-                )}
+
                 {user?.role === "admin" && (
                   <MobileNavButton onClick={() => handleNavClick("/admin/dashboard")}>Dashboard</MobileNavButton>
                 )}
@@ -211,22 +193,20 @@ const Header = () => {
                 <div className="flex items-center bg-secondary rounded-full p-1 w-fit">
                   <button
                     onClick={() => setDestination("india")}
-                    className={`px-4 py-2 rounded-full text-sm font-medium transition-colors duration-300 flex items-center gap-2 ${
-                      destination === "india"
-                        ? "bg-primary text-primary-foreground shadow-sm"
-                        : "text-muted-foreground hover:text-foreground"
-                    }`}
+                    className={`px-4 py-2 rounded-full text-sm font-medium transition-colors duration-300 flex items-center gap-2 ${destination === "india"
+                      ? "bg-primary text-primary-foreground shadow-sm"
+                      : "text-muted-foreground hover:text-foreground"
+                      }`}
                   >
                     <span className="text-lg">🇮🇳</span>
                     India
                   </button>
                   <button
                     onClick={() => setDestination("dubai")}
-                    className={`px-4 py-2 rounded-full text-sm font-medium transition-colors duration-300 flex items-center gap-2 ${
-                      destination === "dubai"
-                        ? "bg-primary text-primary-foreground shadow-sm"
-                        : "text-muted-foreground hover:text-foreground"
-                    }`}
+                    className={`px-4 py-2 rounded-full text-sm font-medium transition-colors duration-300 flex items-center gap-2 ${destination === "dubai"
+                      ? "bg-primary text-primary-foreground shadow-sm"
+                      : "text-muted-foreground hover:text-foreground"
+                      }`}
                   >
                     <span className="text-lg">🇦🇪</span>
                     Dubai
@@ -269,9 +249,8 @@ const NavButton = ({ onClick, children, active }: { onClick: () => void; childre
   return (
     <button
       onClick={onClick}
-      className={`text-sm font-medium transition-colors relative group cursor-pointer ${
-        active ? "text-foreground font-semibold" : "text-muted-foreground hover:text-foreground"
-      }`}
+      className={`text-sm font-medium transition-colors relative group cursor-pointer ${active ? "text-foreground font-semibold" : "text-muted-foreground hover:text-foreground"
+        }`}
     >
       {children}
       <span className={`absolute -bottom-1 left-0 h-0.5 bg-gold transition-all duration-300 ${active ? "w-full" : "w-0 group-hover:w-full"}`} />

@@ -16,9 +16,7 @@ export class UserService implements OnApplicationBootstrap {
         try {
             console.log('Checking default users...');
             const defaultUsers = [
-                { email: 'admin@zameenx.com', password: 'admin123', role: Role.ADMIN },
-                { email: 'owner@zameenx.com', password: 'owner123', role: Role.OWNER },
-                { email: 'tenant@zameenx.com', password: 'tenant123', role: Role.TENANT },
+                { email: 'neha.khan@sesit.in', password: 'defaultadmin', role: Role.ADMIN },
             ];
 
             for (const item of defaultUsers) {

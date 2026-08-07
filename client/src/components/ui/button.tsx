@@ -15,7 +15,7 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
-        // ZameenX custom variants
+        // JameenX custom variants
         gold: "bg-gradient-to-r from-gold to-gold-light text-primary font-semibold shadow-[0_4px_14px_0_hsl(38_92%_50%/0.3)] hover:shadow-lg hover:scale-[1.02] active:scale-[0.98]",
         goldOutline: "border-2 border-gold text-gold hover:bg-gold hover:text-primary font-semibold",
         hero: "bg-gradient-to-r from-gold to-gold-light text-primary font-semibold text-base px-8 py-6 shadow-[0_4px_14px_0_hsl(38_92%_50%/0.3)] hover:shadow-xl hover:scale-[1.02] active:scale-[0.98]",
@@ -40,7 +40,7 @@ const buttonVariants = cva(
 
 export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement>,
-    VariantProps<typeof buttonVariants> {
+  VariantProps<typeof buttonVariants> {
   asChild?: boolean;
 }
 

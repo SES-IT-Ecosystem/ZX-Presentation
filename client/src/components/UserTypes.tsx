@@ -84,7 +84,7 @@ const UserTypes = () => {
             Built for <span className="text-gradient-gold">Every User</span>
           </h2>
           <p className="text-muted-foreground text-lg">
-            Whether you're buying, selling, renting, or relocating — ZameenX has the tools you need.
+            Whether you're buying, selling, renting, or relocating — JameenX has the tools you need.
           </p>
         </motion.div>
 
