@@ -14,6 +14,7 @@ import Lease from "./pages/Lease";
 import Dashboard from "./pages/owner/Dashboard";
 import TenantDashboard from "./pages/tenant/Dashboard";
 import AdminPanel from "./pages/AdminPanel";
+import Register from "./pages/Register";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -29,6 +30,7 @@ const App = () => (
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/login" element={<Login />} />
+              <Route path="/register" element={<Register />} />
               <Route path="/buy" element={<Buy />} />
               <Route path="/rent" element={<Rent />} />
               <Route path="/sell" element={<Sell />} />

@@ -21,7 +21,7 @@ const Footer = () => {
                 </span>
               </div>
               <p className="text-primary-foreground/60 mb-6 max-w-sm">
-                Hassle-free, transparent, and reliable property platform for rent, buy, sell, and lease across India and Dubai.
+                Hassle-free, transparent, and reliable property platform for rent, buy, sell, and lease across India.
               </p>
               <div className="flex gap-4">
                 <SocialLink icon={Facebook} href="#" />
@@ -50,8 +50,8 @@ const Footer = () => {
                 <FooterLink href="#">🇮🇳 Mumbai</FooterLink>
                 <FooterLink href="#">🇮🇳 Delhi NCR</FooterLink>
                 <FooterLink href="#">🇮🇳 Bangalore</FooterLink>
-                <FooterLink href="#">🇦🇪 Dubai Marina</FooterLink>
-                <FooterLink href="#">🇦🇪 Downtown Dubai</FooterLink>
+                <FooterLink href="#">🇮🇳 Hyderabad</FooterLink>
+                <FooterLink href="#">🇮🇳 Pune</FooterLink>
               </ul>
             </div>
 
@@ -69,7 +69,7 @@ const Footer = () => {
                 </li>
                 <li className="flex items-start gap-2 text-primary-foreground/60">
                   <MapPin className="w-4 h-4 mt-0.5" />
-                  <span className="text-sm">Mumbai, India & Dubai, UAE</span>
+                  <span className="text-sm">Mumbai, India</span>
                 </li>
               </ul>
             </div>

@@ -56,7 +56,7 @@ const userTypes = [
       "Bulk housing solutions",
       "Dedicated account manager",
       "Custom relocation workflows",
-      "India ↔ Dubai relocations",
+      "Inter-city employee relocations",
     ],
     cta: "Contact Sales",
     gradient: "from-gold/20 to-gold/5",

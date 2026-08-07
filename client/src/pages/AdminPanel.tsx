@@ -6,15 +6,15 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/context/AuthContext";
 import { useNavigate } from "react-router-dom";
-import { 
-  Building2, 
-  Home, 
-  Key, 
-  MapPin, 
-  Square, 
-  DollarSign, 
-  Trash2, 
-  MessageSquare, 
+import {
+  Building2,
+  Home,
+  Key,
+  MapPin,
+  Square,
+  DollarSign,
+  Trash2,
+  MessageSquare,
   PlusCircle,
   RefreshCw,
   Lock,
@@ -118,15 +118,15 @@ export default function AdminPanel() {
     setIsLoadingReqs(true);
     await new Promise((resolve) => setTimeout(resolve, 300));
     setRequirements([
-      { 
-        id: 1, 
-        intent: "Rent", 
-        property_types: "Commercial spaces for offices - Hyd", 
-        budget_min: "50000", 
-        budget_max: "100000", 
-        preferred_locations: "Gachibowli, Madhapur", 
-        user: { id: 2, email: "client@example.com" }, 
-        created_at: new Date().toISOString() 
+      {
+        id: 1,
+        intent: "Rent",
+        property_types: "Commercial spaces for offices - Hyd",
+        budget_min: "50000",
+        budget_max: "100000",
+        preferred_locations: "Gachibowli, Madhapur",
+        user: { id: 2, email: "client@example.com" },
+        created_at: new Date().toISOString()
       }
     ]);
     setIsLoadingReqs(false);
@@ -217,8 +217,8 @@ export default function AdminPanel() {
       setAds(sheetAds.reverse());
       if (showToast) {
         toast.success(
-          sheetAds.length > 0 
-            ? "Listings feed refreshed from Google Sheets!" 
+          sheetAds.length > 0
+            ? "Listings feed refreshed from Google Sheets!"
             : "Synced! Google Sheet is currently empty."
         );
       }
@@ -289,7 +289,7 @@ export default function AdminPanel() {
 
         <main className="pt-24 pb-16">
           <div className="container mx-auto px-4">
-            
+
             {/* Unified Admin Console Header */}
             <div className="max-w-5xl mx-auto mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-border/40 pb-6">
               <div>
@@ -305,13 +305,13 @@ export default function AdminPanel() {
                 </p>
               </div>
 
-              <div className="flex items-center gap-2">
+              {/* <div className="flex items-center gap-2">
                 <Badge className="bg-gold/10 text-gold border border-gold/30 px-3 py-1 rounded-full text-xs font-semibold uppercase">
                   <Lock className="w-3 h-3 inline mr-1" /> {user?.email || "neha.khan@sesit.in"}
                 </Badge>
-                <Button 
-                  variant="ghost" 
-                  size="sm" 
+                <Button
+                  variant="ghost"
+                  size="sm"
                   onClick={() => {
                     logout();
                     toast.success("Logged out successfully.");
@@ -322,38 +322,35 @@ export default function AdminPanel() {
                   <LogOut className="w-3.5 h-3.5" />
                   Logout
                 </Button>
-              </div>
+              </div> */}
             </div>
 
             {/* Flat Navigation Tabs */}
             <div className="max-w-5xl mx-auto flex flex-wrap gap-2 border-b border-border/20 pb-4 mb-8">
               <button
                 onClick={() => setActiveTab("spreadsheet")}
-                className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                  activeTab === "spreadsheet"
-                    ? "bg-gold text-primary-foreground shadow-md shadow-gold/10"
-                    : "bg-secondary/40 text-muted-foreground hover:text-foreground hover:bg-secondary"
-                }`}
+                className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${activeTab === "spreadsheet"
+                  ? "bg-gold text-primary-foreground shadow-md shadow-gold/10"
+                  : "bg-secondary/40 text-muted-foreground hover:text-foreground hover:bg-secondary"
+                  }`}
               >
                 Spreadsheet Listings ({ads.length})
               </button>
               <button
                 onClick={() => setActiveTab("users")}
-                className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                  activeTab === "users"
-                    ? "bg-gold text-primary-foreground shadow-md shadow-gold/10"
-                    : "bg-secondary/40 text-muted-foreground hover:text-foreground hover:bg-secondary"
-                }`}
+                className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${activeTab === "users"
+                  ? "bg-gold text-primary-foreground shadow-md shadow-gold/10"
+                  : "bg-secondary/40 text-muted-foreground hover:text-foreground hover:bg-secondary"
+                  }`}
               >
                 Registered Users ({users.length})
               </button>
               <button
                 onClick={() => setActiveTab("requirements")}
-                className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                  activeTab === "requirements"
-                    ? "bg-gold text-primary-foreground shadow-md shadow-gold/10"
-                    : "bg-secondary/40 text-muted-foreground hover:text-foreground hover:bg-secondary"
-                }`}
+                className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${activeTab === "requirements"
+                  ? "bg-gold text-primary-foreground shadow-md shadow-gold/10"
+                  : "bg-secondary/40 text-muted-foreground hover:text-foreground hover:bg-secondary"
+                  }`}
               >
                 Tenant Requirements ({requirements.length})
               </button>
@@ -361,7 +358,7 @@ export default function AdminPanel() {
 
             {/* Tab Views */}
             <div className="max-w-5xl mx-auto">
-              
+
 
 
               {/* Tab 2: Spreadsheet Synced Ads catalog */}
@@ -383,9 +380,9 @@ export default function AdminPanel() {
                         <RefreshCw className={`w-3 h-3 mr-1.5 ${isLoadingFeed ? "animate-spin" : ""}`} />
                         Sync
                       </Button>
-                      <Button 
-                        variant="ghost" 
-                        size="sm" 
+                      <Button
+                        variant="ghost"
+                        size="sm"
                         onClick={handleClearAds}
                         className="text-xs h-9 text-muted-foreground hover:text-destructive border border-border/40 hover:border-destructive/30"
                       >
@@ -406,8 +403,8 @@ export default function AdminPanel() {
                   ) : (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                       {ads.map((ad) => (
-                        <div 
-                          key={ad.id} 
+                        <div
+                          key={ad.id}
                           className="group bg-card rounded-2xl border border-border/60 p-5 shadow-sm hover:shadow-gold/5 hover:border-gold/30 transition-all duration-300 flex flex-col justify-between"
                         >
                           <div className="space-y-4">
@@ -440,7 +437,7 @@ export default function AdminPanel() {
                               <span className="text-xs text-muted-foreground">Calculated Price:</span>
                               <span className="text-lg font-bold text-gold">₹{ad.price.toLocaleString("en-IN")}</span>
                             </div>
-                            <Button 
+                            <Button
                               onClick={() => handleDirectWhatsAppInquiry(ad)}
                               className="w-full bg-primary hover:bg-gold text-primary-foreground hover:text-primary-foreground font-semibold flex items-center justify-center gap-1.5 py-4 transition-all duration-300 text-xs"
                             >
@@ -482,11 +479,10 @@ export default function AdminPanel() {
                                 {u.email}
                               </td>
                               <td className="py-3">
-                                <span className={`text-[9px] font-bold px-2 py-0.5 rounded-full uppercase ${
-                                  u.role === "admin" 
-                                    ? "bg-red-500/10 text-red-500 border border-red-500/25" 
-                                    : "bg-gold/10 text-gold border border-gold/25"
-                                }`}>
+                                <span className={`text-[9px] font-bold px-2 py-0.5 rounded-full uppercase ${u.role === "admin"
+                                  ? "bg-red-500/10 text-red-500 border border-red-500/25"
+                                  : "bg-gold/10 text-gold border border-gold/25"
+                                  }`}>
                                   {u.role}
                                 </span>
                               </td>

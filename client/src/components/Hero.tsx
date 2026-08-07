@@ -49,39 +49,6 @@ const Hero = () => {
       <div className="container mx-auto px-4 relative z-10">
         <div className="max-w-5xl mx-auto text-center">
           
-          {/* Destination Switcher */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="flex justify-center mb-8"
-          >
-            <div className="inline-flex items-center bg-primary-foreground/10 backdrop-blur-sm rounded-full p-1.5 border border-primary-foreground/20">
-              <button
-                onClick={() => setDestination("india")}
-                className={`px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300 flex items-center gap-2 ${
-                  destination === "india"
-                    ? "bg-primary-foreground text-primary shadow-lg"
-                    : "text-primary-foreground/70 hover:text-primary-foreground"
-                }`}
-              >
-                <span className="text-lg">🇮🇳</span>
-                India
-              </button>
-              <button
-                onClick={() => setDestination("dubai")}
-                className={`px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300 flex items-center gap-2 ${
-                  destination === "dubai"
-                    ? "bg-primary-foreground text-primary shadow-lg"
-                    : "text-primary-foreground/70 hover:text-primary-foreground"
-                }`}
-              >
-                <span className="text-lg">🇦🇪</span>
-                Dubai
-              </button>
-            </div>
-          </motion.div>
-
           {/* Headline */}
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
@@ -89,11 +56,10 @@ const Hero = () => {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="font-display text-4xl md:text-6xl lg:text-7xl font-bold text-primary-foreground leading-tight mb-6"
           >
-            Find Your Perfect{" "}
-            <span className="text-gradient-gold">Property</span>
+            Find Your Perfect <span className="text-gradient-gold">Property</span>
             <br />
             <span className="text-3xl md:text-5xl lg:text-6xl">
-              in {destination === "india" ? "India" : "Dubai"}
+              in India
             </span>
           </motion.h1>
 
@@ -112,18 +78,19 @@ const Hero = () => {
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.3 }}
-            className="bg-background rounded-2xl p-2 shadow-xl max-w-4xl mx-auto"
+            className="bg-card/85 backdrop-blur-md rounded-2xl border border-border/80 shadow-2xl p-2 max-w-4xl mx-auto"
           >
+            
             {/* Tabs */}
-            <div className="flex gap-1 mb-4 p-1 bg-secondary rounded-xl">
+            <div className="flex gap-2 border-b border-border/40 p-2 overflow-x-auto whitespace-nowrap">
               {tabs.map((tab) => (
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`flex-1 py-3 px-4 rounded-lg text-sm font-medium transition-all duration-300 flex items-center justify-center gap-2 ${
+                  className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300 ${
                     activeTab === tab.id
-                      ? "bg-background text-foreground shadow-sm"
-                      : "text-muted-foreground hover:text-foreground"
+                      ? "bg-gold text-primary-foreground shadow-lg shadow-gold/20"
+                      : "text-muted-foreground hover:text-foreground hover:bg-secondary/40"
                   }`}
                 >
                   <tab.icon className="w-4 h-4" />
@@ -138,10 +105,10 @@ const Hero = () => {
                 <MapPin className="w-5 h-5 text-muted-foreground" />
                 <input
                   type="text"
-                  placeholder={`Search in ${destination === "india" ? "Mumbai, Delhi..." : "Dubai Marina, Downtown..."}`}
+                  placeholder="Search in Mumbai, Delhi, Hyderabad..."
                   className="flex-1 bg-transparent outline-none text-foreground placeholder:text-muted-foreground"
                 />
-              </div>
+              </div>      
               {/* FIXED: Removed invalid 'variant="hero"' and added onClick */}
               <Button className="md:w-auto bg-primary text-primary-foreground hover:bg-primary/90" onClick={handleSearch}>
                 <Search className="w-5 h-5 mr-2" />

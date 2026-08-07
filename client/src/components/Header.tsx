@@ -83,57 +83,29 @@ const Header = () => {
                 Dashboard
               </NavButton>
             )}
+            {user?.role === "user" && (
+              <>
+                <NavButton onClick={() => handleNavClick("/owner/dashboard")} active={location.pathname === "/owner/dashboard"}>
+                  Owner Console
+                </NavButton>
+                <NavButton onClick={() => handleNavClick("/tenant/dashboard")} active={location.pathname === "/tenant/dashboard"}>
+                  Tenant Console
+                </NavButton>
+              </>
+            )}
           </nav>
 
           {/* Destination Toggle & CTA */}
           <LayoutGroup>
             <div className="hidden md:flex items-center gap-4">
-              <AnimatePresence mode="popLayout" initial={false}>
-                {!isHome && (
-                  <motion.div
-                    layout
-                    initial={{ width: 0, opacity: 0, scale: 0.8 }}
-                    animate={{ width: "auto", opacity: 1, scale: 1 }}
-                    exit={{ width: 0, opacity: 0, scale: 0.8 }}
-                    transition={{
-                      type: "spring",
-                      stiffness: 400,
-                      damping: 30,
-                      opacity: { duration: 0.2 }
-                    }}
-                    className="overflow-hidden whitespace-nowrap origin-right"
-                  >
-                    <div className="flex items-center bg-secondary rounded-full p-1">
-                      <button
-                        onClick={() => setDestination("india")}
-                        className={`px-4 py-2 rounded-full text-sm font-medium transition-colors duration-300 flex items-center gap-2 ${destination === "india"
-                          ? "bg-primary text-primary-foreground shadow-sm"
-                          : "text-muted-foreground hover:text-foreground"
-                          }`}
-                      >
-                        <span className="text-lg">🇮🇳</span>
-                        India
-                      </button>
-                      <button
-                        onClick={() => setDestination("dubai")}
-                        className={`px-4 py-2 rounded-full text-sm font-medium transition-colors duration-300 flex items-center gap-2 ${destination === "dubai"
-                          ? "bg-primary text-primary-foreground shadow-sm"
-                          : "text-muted-foreground hover:text-foreground"
-                          }`}
-                      >
-                        <span className="text-lg">🇦🇪</span>
-                        Dubai
-                      </button>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+
 
               <motion.div layout className="flex gap-4 items-center">
                 {isAuthenticated ? (
                   <>
                     <div className="text-xs text-muted-foreground flex flex-col items-end">
-                      <span className="font-medium text-foreground">{user?.email}</span>
+                      {user?.name && <span className="font-bold text-foreground">{user?.name}</span>}
+                      {/* <span className="text-muted-foreground">{user?.email}</span> */}
                       <span className="text-[10px] text-gold uppercase font-semibold">{user?.role}</span>
                     </div>
                     <Button variant="outline" size="sm" onClick={() => { logout(); navigate("/"); }}>
@@ -145,9 +117,9 @@ const Header = () => {
                     <Button variant="outline" size="sm" onClick={() => navigate("/login")}>
                       Log in
                     </Button>
-                    <Button variant="gold" size="sm" onClick={() => handleAction("Get Started")}>
-                      Get Started
-                    </Button>
+                    {/* <Button variant="gold" size="sm" onClick={() => navigate("/register")}>
+                      Register
+                    </Button> */}
                   </>
                 )}
               </motion.div>
@@ -187,39 +159,23 @@ const Header = () => {
                 {user?.role === "admin" && (
                   <MobileNavButton onClick={() => handleNavClick("/admin/dashboard")}>Dashboard</MobileNavButton>
                 )}
+                {user?.role === "user" && (
+                  <>
+                    <MobileNavButton onClick={() => handleNavClick("/owner/dashboard")}>Owner Console</MobileNavButton>
+                    <MobileNavButton onClick={() => handleNavClick("/tenant/dashboard")}>Tenant Console</MobileNavButton>
+                  </>
+                )}
               </nav>
 
-              {!isHome && (
-                <div className="flex items-center bg-secondary rounded-full p-1 w-fit">
-                  <button
-                    onClick={() => setDestination("india")}
-                    className={`px-4 py-2 rounded-full text-sm font-medium transition-colors duration-300 flex items-center gap-2 ${destination === "india"
-                      ? "bg-primary text-primary-foreground shadow-sm"
-                      : "text-muted-foreground hover:text-foreground"
-                      }`}
-                  >
-                    <span className="text-lg">🇮🇳</span>
-                    India
-                  </button>
-                  <button
-                    onClick={() => setDestination("dubai")}
-                    className={`px-4 py-2 rounded-full text-sm font-medium transition-colors duration-300 flex items-center gap-2 ${destination === "dubai"
-                      ? "bg-primary text-primary-foreground shadow-sm"
-                      : "text-muted-foreground hover:text-foreground"
-                      }`}
-                  >
-                    <span className="text-lg">🇦🇪</span>
-                    Dubai
-                  </button>
-                </div>
-              )}
+
 
               <div className="flex flex-col gap-3 pt-4">
                 {isAuthenticated ? (
                   <>
                     <div className="text-sm text-foreground px-4 py-2 bg-secondary/50 rounded-lg">
-                      <div className="font-semibold">{user?.email}</div>
-                      <div className="text-xs text-gold uppercase">{user?.role}</div>
+                      {user?.name && <div className="font-bold">{user?.name}</div>}
+                      <div className="text-xs text-muted-foreground">{user?.email}</div>
+                      <div className="text-[10px] text-gold uppercase font-semibold">{user?.role}</div>
                     </div>
                     <Button variant="outline" className="w-full" onClick={() => { logout(); setIsMenuOpen(false); navigate("/"); }}>
                       Log out
@@ -230,8 +186,8 @@ const Header = () => {
                     <Button variant="outline" className="w-full" onClick={() => navigate("/login")}>
                       Log in
                     </Button>
-                    <Button variant="gold" className="w-full" onClick={() => handleAction("Get Started")}>
-                      Get Started
+                    <Button variant="gold" className="w-full" onClick={() => { setIsMenuOpen(false); navigate("/register"); }}>
+                      Register
                     </Button>
                   </>
                 )}

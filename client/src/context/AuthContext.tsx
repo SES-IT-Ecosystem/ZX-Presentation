@@ -3,7 +3,8 @@ import React, { createContext, useContext, useState, useEffect } from "react";
 export interface User {
   id: number;
   email: string;
-  role: "admin" | "owner" | "tenant";
+  role: "admin" | "owner" | "tenant" | "user";
+  name?: string;
 }
 
 interface AuthContextType {

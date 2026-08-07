@@ -15,7 +15,8 @@ import {
   Home, 
   Key, 
   PlusCircle, 
-  RefreshCw 
+  RefreshCw,
+  ExternalLink
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -34,6 +35,10 @@ const Sell = () => {
   const [ads, setAds] = useState<Ad[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+
+  const config = getStoredConfig();
+  const rawUrl = config.formUrl || "https://docs.google.com/forms/d/e/1FAIpQLSfsCGpmQiz-QJCvtA1kHL7zSeWT88PTvvi88KegNwUKW4U_3A/viewform";
+  const embedUrl = rawUrl.replace("/formResponse", "/viewform") + "?embedded=true";
 
   const parseCSV = (text: string): string[][] => {
     const lines: string[][] = [];
@@ -199,22 +204,32 @@ const Sell = () => {
               </div>
             </div>
 
-            {/* Filters Bar */}
-            <motion.div 
+            {/* Search Bar & Sync Trigger */}
+            <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
-              className="bg-card border border-border rounded-xl p-4 mb-8 shadow-sm"
+              className="bg-card border border-border rounded-xl p-4 shadow-sm flex flex-col sm:flex-row gap-3 items-center justify-between mb-8"
             >
-              <div className="relative">
+              <div className="relative flex-1 w-full">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                <Input 
-                  placeholder="Search listings by location (e.g. Hyderabad)..." 
-                  className="pl-9 bg-secondary/50"
+                <Input
+                  placeholder="Search listings by location (e.g. Hyderabad)..."
+                  className="pl-9 bg-secondary/50 w-full"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                 />
               </div>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => loadAds(true)}
+                className="border-border text-foreground hover:bg-muted h-9 text-xs w-full sm:w-auto"
+                disabled={isLoading}
+              >
+                <RefreshCw className={`w-3.5 h-3.5 mr-1.5 ${isLoading ? "animate-spin" : ""}`} />
+                {isLoading ? "Syncing..." : "Sync Listings"}
+              </Button>
             </motion.div>
 
             {/* Results Grid */}
@@ -287,10 +302,31 @@ const Sell = () => {
                 No properties for sale found matching your search.
               </div>
             )}
+
+            {/* Form Button Section */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="mt-16 max-w-4xl mx-auto bg-card border border-border rounded-2xl p-8 shadow-xl relative overflow-hidden text-center"
+            >
+              <div className="absolute top-0 left-0 right-0 h-1.5 gradient-gold" />
+              <h3 className="text-lg font-bold font-display text-gold mb-3">Submit your Property Details</h3>
+              <p className="text-muted-foreground text-xs max-w-md mx-auto mb-6 leading-relaxed">
+                Log your size, location, and rate. Submissions will automatically sync to our spreadsheet and alert our administration.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <Button
+                  onClick={() => window.open("https://docs.google.com/forms/d/e/1FAIpQLSfsCGpmQiz-QJCvtA1kHL7zSeWT88PTvvi88KegNwUKW4U_3A/viewform", "_blank")}
+                  className="bg-gold text-primary-foreground hover:bg-gold-light font-bold flex items-center gap-2 py-6 px-8 shadow-lg shadow-gold/20"
+                >
+                  <ExternalLink className="w-4 h-4" />
+                  Submit Property Details (Google Form)
+                </Button>
+              </div>
+            </motion.div>
           </div>
         </main>
       </div>
-
       <Footer />
     </div>
   );

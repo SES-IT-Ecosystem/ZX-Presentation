@@ -153,7 +153,7 @@ const MapDiscovery = () => {
               viewport={{ once: true }}
               className="absolute -top-6 -right-6 bg-gold text-primary px-4 py-2 rounded-full shadow-gold font-semibold text-sm"
             >
-              India ↔ Dubai
+              JameenX Map
             </motion.div>
           </motion.div>
         </div>
