@@ -1,0 +1,38 @@
+name: Deploy to Hostinger
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: SSH and Deploy
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          port: ${{ secrets.SSH_PORT }}
+          username: ${{ secrets.SSH_USERNAME }}
+          password: ${{ secrets.SSH_PASSWORD }}
+          script: |
+            cd domains/jameenx.com/public_html
+            
+            # If git is not initialized on the server, clone the repository
+            if [ ! -d .git ]; then
+              echo "Cloning repository..."
+              git clone https://github.com/SES-IT-Ecosystem/ZX-Presentation.git .
+            else
+              echo "Fetching latest changes..."
+              git fetch --all
+              git reset --hard origin/main
+            fi
+            
+            # Install dependencies and build
+            echo "Installing dependencies and building..."
+            npm install
+            npm run build
+            
+            echo "Deployment successful!"

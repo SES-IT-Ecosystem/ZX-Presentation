@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence, LayoutGroup } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Building2 } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useDestination } from "@/context/DestinationContext"; // Import Hook
@@ -55,8 +55,8 @@ const Header = () => {
             className="flex items-center gap-2 cursor-pointer"
             onClick={() => navigate("/")}
           >
-            <div className="w-10 h-10 rounded-xl gradient-gold flex items-center justify-center shadow-gold">
-              <Building2 className="w-5 h-5 text-primary" />
+            <div className="w-10 h-10 rounded-xl overflow-hidden bg-white shadow-gold flex items-center justify-center p-1">
+              <img src="/JX_logo.jpeg" alt="JameenX Logo" className="w-full h-full object-contain" />
             </div>
             <span className="font-display text-xl md:text-2xl font-bold text-foreground">
               Jameen<span className="text-gold">X</span>

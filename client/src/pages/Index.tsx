@@ -21,7 +21,10 @@ import {
   HelpCircle,
   RefreshCw,
   ExternalLink,
-  Lock
+  Lock,
+  ArrowUpRight,
+  Download,
+  FileText
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -201,6 +204,101 @@ const Index = () => {
       <Header />
 
       <main className="pt-24 pb-16">
+        {/* Premium Video Section */}
+        <section id="premium-tour" className="container mx-auto px-4 mb-20">
+          <div className="max-w-5xl mx-auto">
+            <div className="text-center mb-8">
+
+              <h2 className="text-gradient-gold font-display text-2xl md:text-4xl font-bold mt-4 flex items-center justify-center gap-3 group">
+                <img src="/logo-black-big.webp" alt="GRD Logo" className="w-8 h-8 md:w-10 h-10 object-contain rounded-full shadow-md shadow-gold/20" />
+                Golden Nirvan County
+                <a
+                  href="https://grdindia.co.in/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center p-1 md:p-1.5 rounded-full bg-gold/10 hover:bg-gold/20 border border-gold/30 hover:border-gold text-gold transition-all duration-300"
+                  title="Visit GRD India"
+                >
+                  <ArrowUpRight className="w-4 h-4 md:w-5 h-5" />
+                </a>
+              </h2>
+
+            </div>
+            <div className="relative rounded-2xl overflow-hidden border border-gold/25 shadow-2xl shadow-gold/10 bg-black/40 group">
+              <video
+                src="/Golden Nirvan County - Premium Sales Film_1080p (2).mp4"
+                className="w-full h-auto aspect-video object-cover"
+                autoPlay
+                muted
+                loop
+                playsInline
+                controls
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* Premium Presentations Section */}
+        <section id="presentations" className="container mx-auto px-4 mb-20">
+          <div className="max-w-5xl mx-auto">
+
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {/* Card 1 */}
+              <div className="bg-card/40 border border-border/60 hover:border-gold/30 p-6 rounded-2xl shadow-sm hover:shadow-gold/5 transition-all duration-300 flex flex-col justify-between group">
+                <div>
+                  <div className="w-12 h-12 rounded-xl bg-gold/10 flex items-center justify-center text-gold mb-4 group-hover:scale-105 transition-transform">
+                    <FileText className="w-6 h-6" />
+                  </div>
+                  <h4 className="font-display text-lg font-bold text-foreground group-hover:text-gold transition-colors flex items-center gap-2.5">
+                    <img src="/logo-black-big.webp" alt="GRD Logo" className="w-6 h-6 object-contain rounded-full shadow-sm shadow-gold/10" />
+                    Golden Nirvan County - Project Sale
+                  </h4>
+                  <p className="text-muted-foreground text-xs mt-2 leading-relaxed">
+                    View complete project information including zoning plans, layouts, pricing options, and premium specifications.
+                  </p>
+                </div>
+                <div className="mt-6">
+                  <a
+                    href="/Golden_Nirvan_County_Project_Sale_FINAL.pptx"
+                    download
+                    className="inline-flex w-full items-center justify-center gap-2 bg-gold hover:bg-gold-light text-primary-foreground font-bold py-3 px-4 rounded-xl text-sm transition-all duration-300 shadow-md shadow-gold/10"
+                  >
+                    <Download className="w-4 h-4" />
+                    Download Project PPTX
+                  </a>
+                </div>
+              </div>
+
+              {/* Card 2 */}
+              <div className="bg-card/40 border border-border/60 hover:border-gold/30 p-6 rounded-2xl shadow-sm hover:shadow-gold/5 transition-all duration-300 flex flex-col justify-between group">
+                <div>
+                  <div className="w-12 h-12 rounded-xl bg-gold/10 flex items-center justify-center text-gold mb-4 group-hover:scale-105 transition-transform">
+                    <FileText className="w-6 h-6" />
+                  </div>
+                  <h4 className="font-display text-lg font-bold text-foreground group-hover:text-gold transition-colors flex items-center gap-2.5">
+                    <img src="/logo-black-big.webp" alt="GRD Logo" className="w-6 h-6 object-contain rounded-full shadow-sm shadow-gold/10" />
+                    Golden Nirvan County - Plots Sale
+                  </h4>
+                  <p className="text-muted-foreground text-xs mt-2 leading-relaxed">
+                    Access detailed estate planning layouts, individual plot sizes, survey numbers, and purchasing guides.
+                  </p>
+                </div>
+                <div className="mt-6">
+                  <a
+                    href="/Golden_Nirvan_Estate_Plot_Sale_FINAL.pptx"
+                    download
+                    className="inline-flex w-full items-center justify-center gap-2 bg-gold hover:bg-gold-light text-primary-foreground font-bold py-3 px-4 rounded-xl text-sm transition-all duration-300 shadow-md shadow-gold/10"
+                  >
+                    <Download className="w-4 h-4" />
+                    Download Estate PPTX
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* Dynamic Digital Ads feed - NOW AT THE TOP */}
         <section id="digital-ads" className="container mx-auto px-4 mb-20">
           <div className="max-w-5xl mx-auto">

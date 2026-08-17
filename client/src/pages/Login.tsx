@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Building2, ArrowLeft, Mail, Lock, Loader2 } from "lucide-react";
+import { ArrowLeft, Mail, Lock, Loader2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/context/AuthContext";
@@ -156,8 +156,8 @@ const Login = () => {
           <div className="p-8">
             {/* Header */}
             <div className="text-center mb-8">
-              <Link to="/" className="inline-flex items-center justify-center w-12 h-12 rounded-xl gradient-gold shadow-gold mb-4 hover:scale-105 transition-transform">
-                <Building2 className="w-6 h-6 text-primary" />
+              <Link to="/" className="inline-flex items-center justify-center w-12 h-12 rounded-xl overflow-hidden bg-white shadow-gold mb-4 hover:scale-105 transition-transform p-1.5">
+                <img src="/JX_logo.jpeg" alt="JameenX Logo" className="w-full h-full object-contain" />
               </Link>
               <h1 className="font-display text-2xl font-bold text-foreground">Welcome Back</h1>
               <p className="text-muted-foreground mt-2">Enter your credentials to access your account</p>

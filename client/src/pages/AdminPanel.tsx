@@ -345,7 +345,7 @@ export default function AdminPanel() {
               >
                 Registered Users ({users.length})
               </button>
-              <button
+              {/* <button
                 onClick={() => setActiveTab("requirements")}
                 className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${activeTab === "requirements"
                   ? "bg-gold text-primary-foreground shadow-md shadow-gold/10"
@@ -353,7 +353,7 @@ export default function AdminPanel() {
                   }`}
               >
                 Tenant Requirements ({requirements.length})
-              </button>
+              </button> */}
             </div>
 
             {/* Tab Views */}

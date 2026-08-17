@@ -1,4 +1,4 @@
-import { Building2, Mail, Phone, MapPin, Facebook, Twitter, Instagram, Linkedin } from "lucide-react";
+import { Mail, Phone, MapPin, Facebook, Twitter, Instagram, Linkedin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const Footer = () => {
@@ -13,8 +13,8 @@ const Footer = () => {
             {/* Brand */}
             <div className="lg:col-span-2">
               <div className="flex items-center gap-2 mb-4">
-                <div className="w-10 h-10 rounded-xl gradient-gold flex items-center justify-center shadow-gold">
-                  <Building2 className="w-5 h-5 text-primary" />
+                <div className="w-10 h-10 rounded-xl overflow-hidden bg-white shadow-gold flex items-center justify-center p-1">
+                  <img src="/JX_logo.jpeg" alt="JameenX Logo" className="w-full h-full object-contain" />
                 </div>
                 <span className="font-display text-2xl font-bold">
                   Jameen<span className="text-gold">X</span>

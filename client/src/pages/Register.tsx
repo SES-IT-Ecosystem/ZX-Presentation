@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Building2, ArrowLeft, Mail, Lock, Loader2, Check, User } from "lucide-react";
+import { ArrowLeft, Mail, Lock, Loader2, Check, User } from "lucide-react";
 import { motion } from "framer-motion";
 import { useToast } from "@/hooks/use-toast";
 
@@ -117,8 +117,8 @@ const Register = () => {
         {/* Card */}
         <div className="bg-card border border-border rounded-2xl p-8 shadow-xl">
           <div className="text-center mb-8">
-            <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl gradient-gold mb-4 shadow-gold">
-              <Building2 className="w-6 h-6 text-primary" />
+            <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl overflow-hidden bg-white shadow-gold mb-4 p-1.5">
+              <img src="/JX_logo.jpeg" alt="JameenX Logo" className="w-full h-full object-contain" />
             </div>
             <h1 className="font-display text-2xl font-bold text-foreground">Create Unified Account</h1>
             <p className="text-muted-foreground text-xs mt-2">
