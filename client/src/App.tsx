@@ -22,7 +22,7 @@ const queryClient = new QueryClient();
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <AuthProvider>
-      <DestinationProvider> {/* Add Provider Wrapper */}
+      <DestinationProvider>
         <TooltipProvider>
           <Toaster />
           <Sonner />
