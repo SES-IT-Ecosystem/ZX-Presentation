@@ -226,7 +226,7 @@ const Index = () => {
             </div>
             <div className="relative rounded-2xl overflow-hidden border border-gold/25 shadow-2xl shadow-gold/10 bg-black/40 group">
               <video
-                src="/Golden Nirvan County - Premium Sales Film_1080p (2).mp4"
+                src="/golden-nirvan-county.mp4"
                 className="w-full h-auto aspect-video object-cover"
                 autoPlay
                 muted
