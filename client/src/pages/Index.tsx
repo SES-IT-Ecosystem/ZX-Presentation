@@ -209,7 +209,7 @@ const Index = () => {
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-8">
 
-              <h2 className="text-gradient-gold font-display text-2xl md:text-4xl font-bold mt-4 flex items-center justify-center gap-3 group">
+              {/* <h2 className="text-gradient-gold font-display text-2xl md:text-4xl font-bold mt-4 flex items-center justify-center gap-3 group">
                 <img src="/logo-black-big.webp" alt="GRD Logo" className="w-8 h-8 md:w-10 h-10 object-contain rounded-full shadow-md shadow-gold/20" />
                 Golden Nirvan County
                 <a
@@ -221,12 +221,12 @@ const Index = () => {
                 >
                   <ArrowUpRight className="w-4 h-4 md:w-5 h-5" />
                 </a>
-              </h2>
+              </h2> */}
 
             </div>
             <div className="relative rounded-2xl overflow-hidden border border-gold/25 shadow-2xl shadow-gold/10 bg-black/40 group">
               <video
-                src="/golden-nirvan-county.mp4"
+                src="/Golden Nirvan County - Premium Sales Film_1080p (2).mp4"
                 className="w-full h-auto aspect-video object-cover"
                 autoPlay
                 muted
@@ -300,7 +300,7 @@ const Index = () => {
         </section>
 
         {/* Dynamic Digital Ads feed - NOW AT THE TOP */}
-        <section id="digital-ads" className="container mx-auto px-4 mb-20">
+        {/* <section id="digital-ads" className="container mx-auto px-4 mb-20">
           <div className="max-w-5xl mx-auto">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
               <div>
@@ -334,7 +334,6 @@ const Index = () => {
               </div>
             </div>
 
-            {/* Cards Grid */}
             {isLoadingFeed ? (
               <div className="flex justify-center items-center py-20 text-muted-foreground">
                 <RefreshCw className="w-8 h-8 animate-spin text-gold mr-3" />
@@ -352,7 +351,6 @@ const Index = () => {
                     className="group bg-card hover:bg-card/90 rounded-2xl border border-border/60 p-5 shadow-sm hover:shadow-gold/5 hover:border-gold/30 transition-all duration-500 flex flex-col justify-between"
                   >
                     <div className="space-y-4">
-                      {/* Card Header Tag */}
                       <div className="flex items-center justify-between">
                         <Badge className="bg-secondary text-foreground text-[10px] font-semibold py-1 px-2.5 rounded-md flex items-center gap-1.5">
                           {getCategoryIcon(ad.category)}
@@ -361,7 +359,6 @@ const Index = () => {
                         <span className="text-[10px] text-muted-foreground">{ad.createdAt}</span>
                       </div>
 
-                      {/* Location & Spec details */}
                       <div>
                         <h3 className="font-display text-lg font-bold text-foreground group-hover:text-gold transition-colors flex items-center gap-1.5">
                           <MapPin className="w-4 h-4 text-gold/80" />
@@ -372,7 +369,6 @@ const Index = () => {
                         </p>
                       </div>
 
-                      {/* Specs */}
                       <div className="grid grid-cols-2 gap-3 py-3 border-t border-b border-border/40 text-xs">
                         <div className="flex items-center gap-1 text-muted-foreground">
                           <Square className="w-3.5 h-3.5 text-gold/60" />
@@ -385,7 +381,6 @@ const Index = () => {
                       </div>
                     </div>
 
-                    {/* Card Price & CTA */}
                     <div className="mt-6 pt-4 border-t border-border/40">
                       <div className="flex items-baseline justify-between mb-4">
                         <span className="text-xs text-muted-foreground">Total Price:</span>
@@ -405,10 +400,10 @@ const Index = () => {
               </div>
             )}
           </div>
-        </section>
+        </section> */}
 
         {/* Property Owner CTA Section - NOW AT THE BOTTOM */}
-        <section id="owner-cta" className="bg-secondary/20 border-t border-b border-border/40 py-20 scroll-mt-24">
+        {/* <section id="owner-cta" className="bg-secondary/20 border-t border-b border-border/40 py-20 scroll-mt-24">
           <div className="container mx-auto px-4 text-center">
             <h2 className="font-display text-3xl md:text-5xl font-bold text-foreground leading-tight mb-6">
               Are you a <span className="text-gradient-gold">Property Owner</span>?
@@ -417,7 +412,6 @@ const Index = () => {
               Submit your Hyderabad commercial offices or residential flats for sale/rent via our official form to get featured in our active listings feed above.
             </p>
 
-            {/* Beautiful interactive CTA for Property Owners */}
             <div className="max-w-2xl mx-auto bg-card/40 border border-gold/25 p-8 rounded-2xl shadow-xl relative overflow-hidden backdrop-blur-sm">
               <div className="absolute top-0 right-0 w-24 h-24 bg-gold/5 rounded-full blur-xl" />
               <h3 className="text-lg font-bold font-display text-gold mb-3">Submit your Property Details</h3>
@@ -435,7 +429,7 @@ const Index = () => {
               </div>
             </div>
           </div>
-        </section>
+        </section> */}
 
 
       </main>
