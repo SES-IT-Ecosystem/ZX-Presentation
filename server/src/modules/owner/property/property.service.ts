@@ -1,11 +1,9 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@mikro-orm/nestjs';
-import { EntityRepository, EntityManager } from '@mikro-orm/core'; 
-import { PropertyEntity } from './entities/property.entity';
-import { CreatePropertyDto } from './dto/create-property.dto';
+import { EntityRepository, EntityManager } from '@mikro-orm/core';
+import { PropertyEntity, VerificationStatus } from './entities/property.entity';
+import { CreatePropertyDto, QueryMarketplaceDto } from './dto/marketplace.dto';
 import { User } from '../../user/user.entity';
-import { wrap } from '@mikro-orm/core';
-import { NotFoundException } from '@nestjs/common';
 
 @Injectable()
 export class PropertyService {
@@ -16,103 +14,82 @@ export class PropertyService {
   ) {}
 
   async create(createPropertyDto: CreatePropertyDto, userPayload: any): Promise<any> {
-    // 1. FIX: Convert the plain user object (from JWT) into a Database Reference
     const ownerRef = this.em.getReference(User, userPayload.id);
 
     const property = this.repo.create({
       ...createPropertyDto,
-      owner: ownerRef, // Use the reference, not the plain object
+      owner: ownerRef,
+      verificationStatus: VerificationStatus.PENDING, // Always starts pending verification (BRD §6.3)
       status: 'available',
     });
 
     await this.em.persistAndFlush(property);
-    
-    // 2. FIX: Convert BigInt to string manually before returning
-    // This prevents the "Do not know how to serialize a BigInt" crash
+
     return {
       ...property,
       price: property.price.toString(),
+      securityDeposit: property.securityDeposit.toString(),
     };
   }
 
-  async search(filters: any) {
-    const query: any = { status: 'available' }; // Only show available homes
+  async search(filters: QueryMarketplaceDto) {
+    const query: any = { status: 'available' };
 
-    // 1. Location Filter (Partial Match)
-    if (filters.location) {
-      query.location = { $ilike: `%${filters.location}%` };
+    // BRD §6.3: Only show verified properties by default
+    if (filters.verifiedOnly !== false) {
+      query.verificationStatus = VerificationStatus.VERIFIED;
     }
 
-    // 2. Type Filter (e.g., Apartment, Villa)
-    if (filters.type) {
-      query.type = filters.type;
+    if (filters.region) {
+      query.region = filters.region;
     }
 
-    // 3. Execute Query
+    if (filters.listingType) {
+      query.listingType = filters.listingType;
+    }
+
+    if (filters.city) {
+      query.city = { $ilike: `%${filters.city}%` };
+    }
+
+    if (filters.bedrooms) {
+      query.bedrooms = filters.bedrooms;
+    }
+
+    if (filters.maxPrice) {
+      query.price = { $lte: filters.maxPrice };
+    }
+
     const properties = await this.repo.find(query, {
+      populate: ['owner'],
       orderBy: { createdAt: 'DESC' },
-      populate: ['owner'], // Get owner details (safe fields only)
     });
 
-    // 4. Filter by Budget (in Memory because of BigInt)
-    // We convert BigInt to number for comparison
-    const min = filters.min_price ? Number(filters.min_price) : 0;
-    const max = filters.max_price ? Number(filters.max_price) : Infinity;
-
-    const filtered = properties.filter(p => {
-      const price = Number(p.price);
-      return price >= min && price <= max;
-    });
-
-    // 5. Sanitize Output (Convert BigInt -> String)
-    return filtered.map(p => {
-      const pojo = wrap(p).toPOJO();
-      return {
-        ...pojo,
-        price: pojo.price.toString(),
-        owner: {
-          id: p.owner.id,
-          email: p.owner.email, // Only expose basic info
-          // Do NOT expose phone number yet (Privacy)
-        }
-      };
-    });
-  }
-
-  async findAll(userPayload: any): Promise<any> {
-    // 1. If admin, return all properties. Otherwise, return only owner's properties.
-    const query = userPayload.role === 'admin' ? {} : { owner: userPayload.id };
-    const properties = await this.repo.find(query, { populate: ['owner'] });
-
-    // 2. Convert BigInt prices to strings to avoid JSON crash
-    return properties.map(property => ({
-      ...property,
-      price: property.price.toString(),
-      owner: property.owner ? {
-        id: property.owner.id,
-        email: property.owner.email,
-      } : null,
+    return properties.map((p) => ({
+      ...p,
+      price: p.price.toString(),
+      securityDeposit: p.securityDeposit.toString(),
+      owner: {
+        id: p.owner.id,
+        email: p.owner.email,
+      },
     }));
   }
 
-  async findOne(id: number) {
-    const property = await this.repo.findOne({ id }, {
-      populate: ['owner'],
-    });
-
+  async verifyProperty(propertyId: number, status: VerificationStatus) {
+    const property = await this.repo.findOne({ id: propertyId });
     if (!property) throw new NotFoundException('Property not found');
+    property.verificationStatus = status;
+    await this.em.flush();
+    return property;
+  }
 
-    const pojo = wrap(property).toPOJO();
-    
-    return {
-      ...pojo,
-      price: pojo.price.toString(),
-      // We explicitly format the owner to protect privacy (no phone number yet)
-      owner: {
-        id: property.owner.id,
-        email: property.owner.email, 
-        // We will add name/phone later when we build the "Contact" feature
-      }
-    };
+  async findByOwner(userId: number) {
+    const properties = await this.repo.find({ owner: { id: userId } }, { orderBy: { createdAt: 'DESC' } });
+    return properties.map((p) => ({
+      ...p,
+      price: p.price.toString(),
+      securityDeposit: p.securityDeposit.toString(),
+    }));
   }
 }

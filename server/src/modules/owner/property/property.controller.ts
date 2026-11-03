@@ -1,34 +1,36 @@
-import { Controller, Post, Body, Req, UseGuards, Get, Query, Param } from '@nestjs/common';
+import { Controller, Post, Get, Body, Query, UseGuards, Request, Patch, Param } from '@nestjs/common';
 import { PropertyService } from './property.service';
+import { CreatePropertyDto, QueryMarketplaceDto } from './dto/marketplace.dto';
 import { JwtAuthGuard } from '../../../common/guards/jwt-auth.guard';
-import { RolesGuard } from '../../../common/guards/roles.guard';
-import { CreatePropertyDto } from './dto/create-property.dto';
+import { VerificationStatus } from './entities/property.entity';
 
-@Controller('owner/properties')
-@UseGuards(JwtAuthGuard, RolesGuard)
+@Controller('properties')
 export class PropertyController {
-  constructor(private readonly propertyService: PropertyService) { }
+  constructor(private readonly propertyService: PropertyService) {}
 
-  @Post()
-  create(@Body() createPropertyDto: CreatePropertyDto, @Req() req: any) {
-    // Pass req.user (the plain object) directly
-    return this.propertyService.create(createPropertyDto, req.user);
-  }
-
-  @Get()
-  findAll(@Req() req: any){
-    return this.propertyService.findAll(req.user);
-  }
-
-  @Get('search')
-  @UseGuards(JwtAuthGuard) // Tenants must be logged in
-  search(@Query() query: any) {
+  @Get('marketplace')
+  async getMarketplace(@Query() query: QueryMarketplaceDto) {
     return this.propertyService.search(query);
   }
 
-  @Get(':id')
   @UseGuards(JwtAuthGuard)
-  findOne(@Param('id') id: string) {
-    return this.propertyService.findOne(+id);
+  @Post()
+  async create(@Body() createPropertyDto: CreatePropertyDto, @Request() req: any) {
+    return this.propertyService.create(createPropertyDto, req.user);
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Get('my-listings')
+  async getMyListings(@Request() req: any) {
+    return this.propertyService.findByOwner(req.user.id);
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Patch(':id/verify')
+  async updateVerification(
+    @Param('id') id: string,
+    @Body('status') status: VerificationStatus,
+  ) {
+    return this.propertyService.verifyProperty(+id, status);
   }
 }

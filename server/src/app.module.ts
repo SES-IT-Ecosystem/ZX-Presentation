@@ -1,5 +1,4 @@
 import { Module } from '@nestjs/common';
-import { APP_GUARD } from '@nestjs/core';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { MikroOrmModule } from '@mikro-orm/nestjs';
@@ -8,8 +7,10 @@ import { AuthModule } from './modules/auth/auth.module';
 import mikroOrmConfig from './mikro-orm.config';
 import { TenantRequirementsModule } from './modules/tenant-requirements/tenant-requirements.module';
 import { ConfigModule } from '@nestjs/config';
-import { JwtAuthGuard } from './common/guards/jwt-auth.guard';
 import { PropertyModule } from './modules/owner/property/property.module';
+import { LivingProfileModule } from './modules/living-profile/living-profile.module';
+import { DecisionEngineModule } from './modules/decision-engine/decision-engine.module';
+import { BookingModule } from './modules/booking/booking.module';
 
 @Module({
   imports: [
@@ -18,11 +19,14 @@ import { PropertyModule } from './modules/owner/property/property.module';
     UserModule,
     AuthModule,
     TenantRequirementsModule,
-    PropertyModule
+    PropertyModule,
+    LivingProfileModule,
+    DecisionEngineModule,
+    BookingModule,
   ],
   controllers: [AppController],
   providers: [
-    AppService
+    AppService,
   ],
 })
 export class AppModule {}
