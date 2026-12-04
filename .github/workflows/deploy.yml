@@ -2,37 +2,65 @@ name: Deploy to Hostinger
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
+  workflow_dispatch:
 
 jobs:
-  deploy:
+  build-and-deploy:
     runs-on: ubuntu-latest
-
     steps:
-      - name: SSH and Deploy
-        uses: appleboy/ssh-action@master
+      - uses: actions/checkout@v4
+      
+      - uses: actions/setup-node@v4
         with:
-          host: ${{ secrets.SSH_HOST }}
-          port: ${{ secrets.SSH_PORT }}
-          username: ${{ secrets.SSH_USERNAME }}
-          password: ${{ secrets.SSH_PASSWORD }}
+          node-version: '20'
+          cache: 'npm'
+      
+      - run: npm ci
+      
+      - run: npm run build
+      
+      - name: Create deployment archive
+        run: |
+          cd dist
+          tar -czf ../deploy.tar.gz .
+      
+      - name: Upload build archive
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.HOSTINGER_HOST }}
+          username: ${{ secrets.HOSTINGER_USER }}
+          port: ${{ secrets.HOSTINGER_PORT }}
+          key: ${{ secrets.HOSTINGER_SSH_KEY }}
+          source: "deploy.tar.gz"
+          target: "/home/${{ secrets.HOSTINGER_USER }}/"
+      
+      - name: Deploy to Hostinger
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.HOSTINGER_HOST }}
+          username: ${{ secrets.HOSTINGER_USER }}
+          port: ${{ secrets.HOSTINGER_PORT }}
+          key: ${{ secrets.HOSTINGER_SSH_KEY }}
           script: |
-            cd domains/jameenx.com/public_html
+            set -e
+            DEPLOY_PATH="${{ secrets.HOSTINGER_PATH }}"
+            BACKUP_PATH="${DEPLOY_PATH}_backup_$(date +%Y%m%d_%H%M%S)"
             
-            # If git is not initialized on the server, clone the repository
-            if [ ! -d .git ]; then
-              echo "Cloning repository..."
-              git clone https://github.com/SES-IT-Ecosystem/ZX-Presentation.git .
-            else
-              echo "Fetching latest changes..."
-              git fetch --all
-              git reset --hard origin/main
+            echo "📁 Creating backup..."
+            if [ -d "$DEPLOY_PATH" ]; then
+              cp -r "$DEPLOY_PATH" "$BACKUP_PATH"
             fi
             
-            # Install dependencies and build
-            echo "Installing dependencies and building..."
-            npm install
-            npm run build
+            echo "📦 Extracting new build..."
+            mkdir -p "$DEPLOY_PATH"
+            tar -xzf /home/${{ secrets.HOSTINGER_USER }}/deploy.tar.gz -C "$DEPLOY_PATH"
             
-            echo "Deployment successful!"
+            echo "🔧 Setting permissions..."
+            find "$DEPLOY_PATH" -type f -exec chmod 644 {} \;
+            find "$DEPLOY_PATH" -type d -exec chmod 755 {} \;
+            
+            echo "🧹 Cleaning up..."
+            rm -f /home/${{ secrets.HOSTINGER_USER }}/deploy.tar.gz
+            
+            echo "✅ Deployment complete!"
