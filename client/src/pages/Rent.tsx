@@ -18,16 +18,10 @@ import {
   RefreshCw 
 } from "lucide-react";
 import { toast } from "sonner";
+import { fetchProperties, filterByCategory, searchProperties, Property } from "@/lib/spreadsheet";
 
-interface Ad {
-  id: string;
-  category: string;
-  location: string;
-  size: number;
-  rate: number;
-  price: number;
-  contact: { name: string; phone: string; email: string };
-  createdAt: string;
+interface Ad extends Property {
+  // Extend Property with any additional fields needed for Rent page
 }
 
 const Rent = () => {
@@ -35,99 +29,37 @@ const Rent = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
 
-  const parseCSV = (text: string): string[][] => {
-    const lines: string[][] = [];
-    let row: string[] = [""];
-    let inQuotes = false;
-
-    for (let i = 0; i < text.length; i++) {
-      const char = text[i];
-      const nextChar = text[i + 1];
-
-      if (char === '"') {
-        if (inQuotes && nextChar === '"') {
-          row[row.length - 1] += '"';
-          i++;
-        } else {
-          inQuotes = !inQuotes;
-        }
-      } else if (char === ',' && !inQuotes) {
-        row.push("");
-      } else if ((char === '\r' || char === '\n') && !inQuotes) {
-        if (char === '\r' && nextChar === '\n') {
-          i++;
-        }
-        lines.push(row);
-        row = [""];
-      } else {
-        row[row.length - 1] += char;
-      }
-    }
-    if (row.length > 1 || row[0] !== "") {
-      lines.push(row);
-    }
-    return lines;
-  };
-
-  const fetchSpreadsheetData = async (): Promise<Ad[] | null> => {
-    try {
-      const sheetUrl = `https://docs.google.com/spreadsheets/d/e/2PACX-1vRzTnHyoBVMX54piWnJymQl950ApwYBUM3_2Sf39zWDKZrCgaa3mCnJ5rPbQ_rr8nXBSMnioQiH3ONp/pub?gid=1693064008&single=true&output=csv&t=${Date.now()}`;
-      const res = await fetch(sheetUrl);
-      if (!res.ok) throw new Error("Google Sheets CSV access failed");
-      const csvText = await res.text();
-
-      const parsedRows = parseCSV(csvText);
-      if (parsedRows.length <= 1 || (parsedRows.length === 2 && parsedRows[1].join("").trim() === "")) return [];
-
-      const dataRows = parsedRows.slice(1);
-
-      return dataRows
-        .filter((r) => r.length >= 3 && r[1] && r[1].trim() !== "")
-        .map((r, index) => {
-          const timestamp = r[0] || "Recent Listing";
-          const location = r[1] || "Hyderabad";
-          const size = parseFloat(r[2]) || 0;
-          const rate = parseFloat(r[3]) || 0;
-
-          const category = r[4] || "Rent";
-          const name = r[5] || "Neha Khan";
-          const phone = r[6] || "918074655041";
-          const email = r[7] || "neha.khan@sesit.in";
-
-          return {
-            id: `sheet-${index}-${Date.now()}`,
-            category,
-            location,
-            size,
-            rate,
-            price: size * rate,
-            contact: { name, phone, email },
-            createdAt: timestamp
-          };
-        });
-    } catch (err) {
-      console.warn("Spreadsheet parsing failed:", err);
-      return null;
-    }
-  };
-
   const loadAds = async (showToast = false) => {
     setIsLoading(true);
-    const sheetAds = await fetchSpreadsheetData();
-    if (sheetAds !== null) {
-      // Filter for properties listed under "Rent"
-      const filtered = sheetAds.filter(ad => {
-        const cat = ad.category.toLowerCase();
-        return cat.includes("rent");
-      });
-      setAds(filtered.reverse());
-      if (showToast) {
-        toast.success("Rental listings feed refreshed!");
+    try {
+      const properties = await fetchProperties();
+      if (properties !== null) {
+        // Filter for properties listed under "Rent"
+        const filtered = filterByCategory(properties, "rent")
+          .map((p, index) => ({
+            ...p, // Include all Property fields
+            // Keep backward compatibility
+            category: p.rawCategory,
+            size: p.sqft,
+            rate: parseFloat(p.rawRate) || 0,
+            price: p.sqft * (parseFloat(p.rawRate) || 0),
+            contact: p.contact,
+            createdAt: p.createdAt,
+          }))
+          .reverse();
+        setAds(filtered);
+        if (showToast) {
+          toast.success("Rental listings feed refreshed!");
+        }
+      } else {
+        toast.error("Failed to sync listings from spreadsheet.");
       }
-    } else {
+    } catch (err) {
+      console.error("Failed to load ads:", err);
       toast.error("Failed to sync listings from spreadsheet.");
+    } finally {
+      setIsLoading(false);
     }
-    setIsLoading(false);
   };
 
   useEffect(() => {
@@ -136,11 +68,18 @@ const Rent = () => {
 
   const handleDirectWhatsAppInquiry = (ad: Ad) => {
     const config = getStoredConfig();
+    const sizeStr = ad.sqftRange || `${ad.sqft.toLocaleString()} sq ft`;
+    const rateStr = ad.rawRate || "Contact for info";
+    const priceStr = ad.price;
+    
     const inquiryMsg = `*JameenX.com Ad Inquiry*\n` +
       `---------------------------------\n` +
-      `*Property:* ${ad.category} in ${ad.location}\n` +
-      `*Size/Rate:* ${ad.size} Sq Ft @ ₹${ad.rate}/sqft\n` +
-      `*Total Price:* ₹${ad.price.toLocaleString("en-IN")}`;
+      `*Property:* ${ad.title}\n` +
+      `*Location:* ${ad.location}\n` +
+      `*Type:* ${ad.propertyType} - ${ad.transactionType}\n` +
+      `*Size:* ${sizeStr}\n` +
+      `*Rate:* ${rateStr}\n` +
+      `*Total Price:* ${priceStr}`;
 
     const waLink = `https://wa.me/${config.phone}?text=${encodeURIComponent(inquiryMsg)}`;
     toast.success("Opening WhatsApp chat...");
@@ -158,10 +97,7 @@ const Rent = () => {
     }
   };
 
-  const filteredAds = ads.filter(ad => 
-    ad.location.toLowerCase().includes(searchQuery.toLowerCase()) || 
-    ad.category.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  const filteredAds = searchProperties(ads, searchQuery);
 
   return (
     <div className="min-h-screen bg-background flex flex-col justify-between selection:bg-gold/30">

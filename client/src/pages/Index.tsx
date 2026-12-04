@@ -19,6 +19,7 @@ import {
   ExternalLink
 } from "lucide-react";
 import { toast } from "sonner";
+import { fetchProperties, filterByCategory, searchProperties, Property } from "@/lib/spreadsheet";
 
 const Index = () => {
   const { user } = useAuth();
@@ -304,21 +305,58 @@ const Index = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState("Rentals");
   const [activeRegion, setActiveRegion] = useState("India");
+  const [marketplaceProperties, setMarketplaceProperties] = useState<Property[]>([]);
+  const [isMarketplaceLoading, setIsMarketplaceLoading] = useState(true);
+  const [marketplaceError, setMarketplaceError] = useState<string | null>(null);
 
-  const mockProperties = [
-    { id: 1, title: "Premium 3 BHK Villa", location: "Kompally, Hyderabad", price: "₹1,20,00,000", type: "Purchases", region: "India", size: "3200 sqft", owner: "Ramesh K.", verified: true },
-    { id: 2, title: "Luxury 2 BHK Apartment", location: "Gachibowli, Hyderabad", price: "₹35,000/mo", type: "Rentals", region: "India", size: "1450 sqft", owner: "Suresh M.", verified: true },
-    { id: 3, title: "Marina Bay Highrise Apartment", location: "Dubai Marina, UAE", price: "AED 12,000/mo", type: "Rentals", region: "Dubai", size: "1100 sqft", owner: "Zayd A.", verified: true },
-    { id: 4, title: "Cozy Studio PG space", location: "Hitec City, Hyderabad", price: "₹12,000/mo", type: "PGs / co-living", region: "India", size: "400 sqft", owner: "Anitha R.", verified: true },
-    { id: 5, title: "Downtown Modern Loft", location: "Downtown, Dubai", price: "AED 1,600,000", type: "Purchases", region: "Dubai", size: "950 sqft", owner: "Hamdan H.", verified: true },
-  ];
+  // Fetch properties from spreadsheet
+  useEffect(() => {
+    const loadProperties = async () => {
+      setIsMarketplaceLoading(true);
+      setMarketplaceError(null);
+      try {
+        const data = await fetchProperties();
+        if (data !== null) {
+          setMarketplaceProperties(data);
+        } else {
+          setMarketplaceError("Failed to load properties from spreadsheet");
+        }
+      } catch (err) {
+        setMarketplaceError("Failed to load properties");
+        console.error(err);
+      } finally {
+        setIsMarketplaceLoading(false);
+      }
+    };
+    loadProperties();
+  }, []);
 
-  const filteredProperties = mockProperties.filter(p => {
-    const matchesCategory = p.type === activeCategory;
-    const matchesRegion = p.region === activeRegion;
-    const matchesQuery = p.title.toLowerCase().includes(searchQuery.toLowerCase()) || p.location.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesCategory && matchesRegion && matchesQuery;
-  });
+  // Map category filter to spreadsheet categories
+  const getCategoryFilter = (cat: string) => {
+    switch (cat) {
+      case "Rentals": return "rent";
+      case "Purchases": return "buy";
+      case "PGs / co-living": return "lease";
+      default: return "all";
+    }
+  };
+
+  const filteredProperties = marketplaceProperties
+    .filter(p => {
+      const catFilter = getCategoryFilter(activeCategory);
+      if (catFilter !== "all") {
+        const cat = p.rawCategory.toLowerCase();
+        if (catFilter === "rent" && !cat.includes("rent")) return false;
+        if (catFilter === "buy" && !cat.includes("buy") && !cat.includes("sell") && !cat.includes("sale")) return false;
+        if (catFilter === "lease" && !cat.includes("lease")) return false;
+      }
+      // Region filtering based on location (simplified - could be enhanced)
+      const matchesRegion = activeRegion === "India" 
+        ? !p.location.toLowerCase().includes("dubai") && !p.location.toLowerCase().includes("uae")
+        : p.location.toLowerCase().includes("dubai") || p.location.toLowerCase().includes("uae");
+      const matchesQuery = p.title.toLowerCase().includes(searchQuery.toLowerCase()) || p.location.toLowerCase().includes(searchQuery.toLowerCase());
+      return matchesRegion && matchesQuery;
+    });
 
   // 4. Roommate Matchmaking state
   const [roommateOptIn, setRoommateOptIn] = useState(false);
@@ -619,55 +657,80 @@ const Index = () => {
             </div>
 
             {/* Listings Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {filteredProperties.map((p) => (
-                <div key={p.id} className="p-card bg-card border border-border/50 p-6 rounded-2xl flex flex-col justify-between shadow-sm hover:border-gold/30 transition-all duration-300">
-                  <div className="space-y-4">
-                    <div className="flex justify-between items-center">
-                      <Badge className="bg-gold/15 text-gold border border-gold/20 text-[9px] uppercase font-bold py-1 px-2.5 rounded-full">
-                        {p.type}
-                      </Badge>
-                      <span className="text-[10px] text-emerald-600 font-bold flex items-center gap-1">
-                        ✓ Verified Owner
-                      </span>
+            {isMarketplaceLoading ? (
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {[1, 2, 3].map((i) => (
+                  <div key={i} className="p-card bg-card border border-border/50 p-6 rounded-2xl animate-pulse">
+                    <div className="space-y-4">
+                      <div className="h-5 bg-muted rounded w-1/4" />
+                      <div className="h-6 bg-muted rounded w-1/2" />
+                      <div className="h-4 bg-muted rounded w-full" />
+                      <div className="h-4 bg-muted rounded w-1/3" />
                     </div>
-
-                    <div>
-                      <h3 className="font-display font-bold text-foreground text-md flex items-center gap-1">
-                        <MapPin className="w-4 h-4 text-gold/80" />
-                        {p.title}
-                      </h3>
-                      <p className="text-xs text-muted-foreground mt-1">{p.location}</p>
-                    </div>
-
-                    <div className="border-t border-b border-border/50 py-3 grid grid-cols-2 text-xs text-muted-foreground">
-                      <div>Size: <strong className="text-foreground">{p.size}</strong></div>
-                      <div>Listed by: <strong className="text-foreground">{p.owner}</strong></div>
+                    <div className="mt-6 pt-4 border-t border-border/50">
+                      <div className="h-4 bg-muted rounded w-1/2" />
                     </div>
                   </div>
+                ))}
+              </div>
+            ) : marketplaceError ? (
+              <div className="text-center py-12 text-muted-foreground">
+                <p>{marketplaceError}</p>
+                <Button variant="outline" onClick={() => window.location.reload()} className="mt-4">
+                  <RefreshCw className="w-4 h-4 mr-2" /> Retry
+                </Button>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {filteredProperties.map((p) => (
+                  <div key={p.id} className="p-card bg-card border border-border/50 p-6 rounded-2xl flex flex-col justify-between shadow-sm hover:border-gold/30 transition-all duration-300">
+                    <div className="space-y-4">
+                      <div className="flex justify-between items-center">
+                        <Badge className="bg-gold/15 text-gold border border-gold/20 text-[9px] uppercase font-bold py-1 px-2.5 rounded-full capitalize">
+                          {p.type}
+                        </Badge>
+                        <span className="text-[10px] text-emerald-600 font-bold flex items-center gap-1">
+                          ✓ Verified Owner
+                        </span>
+                      </div>
 
-                  <div className="mt-6 pt-4 border-t border-border/50 flex justify-between items-center">
-                    <div>
-                      <span className="text-[10px] text-muted-foreground block">Price</span>
-                      <span className="text-md font-bold text-gold">{p.price}</span>
+                      <div>
+                        <h3 className="font-display font-bold text-foreground text-md flex items-center gap-1">
+                          <MapPin className="w-4 h-4 text-gold/80" />
+                          {p.title}
+                        </h3>
+                        <p className="text-xs text-muted-foreground mt-1">{p.location}</p>
+                      </div>
+
+                      <div className="border-t border-b border-border/50 py-3 grid grid-cols-2 text-xs text-muted-foreground">
+                        <div>Size: <strong className="text-foreground">{p.sqft} sqft</strong></div>
+                        <div>Listed by: <strong className="text-foreground">{p.contact.name}</strong></div>
+                      </div>
                     </div>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => toast.success(`Inquiry sent to listing owner: ${p.owner}`)}
-                      className="text-xs text-foreground hover:bg-muted"
-                    >
-                      Connect
-                    </Button>
+
+                    <div className="mt-6 pt-4 border-t border-border/50 flex justify-between items-center">
+                      <div>
+                        <span className="text-[10px] text-muted-foreground block">Price</span>
+                        <span className="text-md font-bold text-gold">{p.price}</span>
+                      </div>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => toast.success(`Inquiry sent to listing owner: ${p.contact.name}`)}
+                        className="text-xs text-foreground hover:bg-muted"
+                      >
+                        Connect
+                      </Button>
+                    </div>
                   </div>
-                </div>
-              ))}
-              {filteredProperties.length === 0 && (
-                <div className="col-span-3 text-center py-12 text-muted-foreground text-xs">
-                  No listings found for this filters selection.
-                </div>
-              )}
-            </div>
+                ))}
+                {filteredProperties.length === 0 && (
+                  <div className="col-span-3 text-center py-12 text-muted-foreground text-xs">
+                    No listings found for this filters selection.
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         </section>
 
