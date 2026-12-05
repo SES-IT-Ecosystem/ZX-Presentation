@@ -45,7 +45,7 @@ jobs:
           source: "client/deploy.tar.gz"
           target: "/home/${{ secrets.HOSTINGER_USER }}/"
       
-      - name: Deploy to Hostinger
+      - name: Deploy to Hostinger (set permissions only)
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.HOSTINGER_HOST }}
@@ -61,10 +61,6 @@ jobs:
             if [ -d "$DEPLOY_PATH" ]; then
               cp -r "$DEPLOY_PATH" "$BACKUP_PATH"
             fi
-            
-            echo "📦 Extracting new build..."
-            mkdir -p "$DEPLOY_PATH"
-            tar -xzf /home/${{ secrets.HOSTINGER_USER }}/deploy.tar.gz -C "$DEPLOY_PATH"
             
             echo "🔧 Setting permissions..."
             find "$DEPLOY_PATH" -type f -exec chmod 644 {} \;
