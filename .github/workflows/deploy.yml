@@ -7,7 +7,7 @@ on:
 
 jobs:
   build-and-deploy:
-    runs-on: ubuntu-22.04  # ← Use older Ubuntu with better prebuilt binary support
+    runs-on: ubuntu-22.04
     defaults:
       run:
         working-directory: client
@@ -22,10 +22,10 @@ jobs:
       
       - name: Install dependencies
         run: |
-          # Install with all optional deps and legacy peer deps
+          # Install with all optional deps
           npm ci --legacy-peer-deps --include=optional
-          # Rebuild native modules for current platform
-          npm rebuild
+          # Explicitly install rollup linux binary (npm bug workaround)
+          npm install @rollup/rollup-linux-x64-gnu --save-dev --legacy-peer-deps
       
       - name: Build project
         run: npm run build
