@@ -20,14 +20,11 @@ jobs:
           cache: 'npm'
           cache-dependency-path: client/package-lock.json
       
-      - name: Install dependencies (robust)
+      - name: Install dependencies
         run: |
-          # Clean install with all optional deps and legacy peer deps
           rm -rf node_modules package-lock.json
           npm install --legacy-peer-deps --include=optional
-          # Explicitly install all problematic native binaries
           npm install @rollup/rollup-linux-x64-gnu @swc/core-linux-x64-gnu --save-dev --legacy-peer-deps
-          # Rebuild all native modules for current platform
           npm rebuild
       
       - name: Build project
@@ -36,7 +33,7 @@ jobs:
       - name: Create deployment archive
         run: |
           cd dist
-          tar -czf ../../deploy.tar.gz .
+          tar -czf ../deploy.tar.gz .
       
       - name: Upload build archive
         uses: appleboy/scp-action@v0.1.7
@@ -45,7 +42,7 @@ jobs:
           username: ${{ secrets.HOSTINGER_USER }}
           port: ${{ secrets.HOSTINGER_PORT }}
           key: ${{ secrets.HOSTINGER_SSH_KEY }}
-          source: "client/deploy.tar.gz"
+          source: "deploy.tar.gz"
           target: "/home/${{ secrets.HOSTINGER_USER }}/"
       
       - name: Deploy to Hostinger
