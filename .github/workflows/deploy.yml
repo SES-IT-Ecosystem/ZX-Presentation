@@ -20,12 +20,15 @@ jobs:
           cache: 'npm'
           cache-dependency-path: client/package-lock.json
       
-      - name: Install dependencies
+      - name: Install dependencies (robust)
         run: |
-          # Install with all optional deps
-          npm ci --legacy-peer-deps --include=optional
-          # Explicitly install rollup linux binary (npm bug workaround)
-          npm install @rollup/rollup-linux-x64-gnu --save-dev --legacy-peer-deps
+          # Clean install with all optional deps and legacy peer deps
+          rm -rf node_modules package-lock.json
+          npm install --legacy-peer-deps --include=optional
+          # Explicitly install all problematic native binaries
+          npm install @rollup/rollup-linux-x64-gnu @swc/core-linux-x64-gnu --save-dev --legacy-peer-deps
+          # Rebuild all native modules for current platform
+          npm rebuild
       
       - name: Build project
         run: npm run build
