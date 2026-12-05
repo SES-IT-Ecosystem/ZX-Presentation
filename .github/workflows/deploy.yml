@@ -1,13 +1,9 @@
-name: Deploy to Hostinger
-
-on:
-  push:
-    branches: [main]
-  workflow_dispatch:
-
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: client  # ← ADD THIS: sets default dir for all run steps
     steps:
       - uses: actions/checkout@v4
       
@@ -15,15 +11,18 @@ jobs:
         with:
           node-version: '20'
           cache: 'npm'
+          cache-dependency-path: client/package-lock.json  # ← Point to correct lock file
       
-      - run: npm ci
+      - name: Install dependencies
+        run: npm ci
       
-      - run: npm run build
+      - name: Build project
+        run: npm run build
       
       - name: Create deployment archive
         run: |
           cd dist
-          tar -czf ../deploy.tar.gz .
+          tar -czf ../../deploy.tar.gz .
       
       - name: Upload build archive
         uses: appleboy/scp-action@v0.1.7
@@ -32,7 +31,7 @@ jobs:
           username: ${{ secrets.HOSTINGER_USER }}
           port: ${{ secrets.HOSTINGER_PORT }}
           key: ${{ secrets.HOSTINGER_SSH_KEY }}
-          source: "deploy.tar.gz"
+          source: "client/deploy.tar.gz"  # ← Updated path
           target: "/home/${{ secrets.HOSTINGER_USER }}/"
       
       - name: Deploy to Hostinger
