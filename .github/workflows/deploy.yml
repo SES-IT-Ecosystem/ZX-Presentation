@@ -45,7 +45,7 @@ jobs:
           source: "client/deploy.tar.gz"
           target: "/home/${{ secrets.HOSTINGER_USER }}/"
       
-      - name: Deploy to Hostinger (set permissions only)
+      - name: Deploy to Hostinger
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.HOSTINGER_HOST }}
@@ -59,20 +59,39 @@ jobs:
               echo "❌ HOSTINGER_PATH secret is empty"
               exit 1
             fi
-            BACKUP_PATH="${DEPLOY_PATH}_backup_$(date +%Y%m%d_%H%M%S)"
-            
-            echo "📁 Creating backup..."
+            # Strip trailing slash if present
+            DEPLOY_PATH="${DEPLOY_PATH%/}"
+
+            BACKUP_ROOT="/home/${{ secrets.HOSTINGER_USER }}/backups"
+            BACKUP_PATH="${BACKUP_ROOT}/jameenx.com_$(date +%Y%m%d_%H%M%S)"
+
+            echo "📁 Creating backup at $BACKUP_PATH..."
+            mkdir -p "$BACKUP_PATH"
             if [ -d "$DEPLOY_PATH" ]; then
-              cp -r "$DEPLOY_PATH" "$BACKUP_PATH"
+              cp -a "$DEPLOY_PATH/." "$BACKUP_PATH/"
             else
               mkdir -p "$DEPLOY_PATH"
             fi
-            
+
+            ARCHIVE="/home/${{ secrets.HOSTINGER_USER }}/deploy.tar.gz"
+            if [ ! -f "$ARCHIVE" ] && [ -f "/home/${{ secrets.HOSTINGER_USER }}/client/deploy.tar.gz" ]; then
+              ARCHIVE="/home/${{ secrets.HOSTINGER_USER }}/client/deploy.tar.gz"
+            fi
+
+            echo "📦 Extracting deployment archive..."
+            if [ -f "$ARCHIVE" ]; then
+              rm -rf "$DEPLOY_PATH/assets"
+              tar -xzf "$ARCHIVE" -C "$DEPLOY_PATH"
+            else
+              echo "❌ Deployment archive not found: $ARCHIVE"
+              exit 1
+            fi
+
             echo "🔧 Setting permissions..."
             find "$DEPLOY_PATH" -type f -exec chmod 644 {} \;
             find "$DEPLOY_PATH" -type d -exec chmod 755 {} \;
-            
+
             echo "🧹 Cleaning up..."
-            rm -f /home/${{ secrets.HOSTINGER_USER }}/deploy.tar.gz
-            
+            rm -f /home/${{ secrets.HOSTINGER_USER }}/deploy.tar.gz /home/${{ secrets.HOSTINGER_USER }}/client/deploy.tar.gz
+
             echo "✅ Deployment complete!"
