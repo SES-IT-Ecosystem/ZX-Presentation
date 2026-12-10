@@ -505,9 +505,9 @@ export const EnquiryPage: React.FC<{ kind: EnquiryKind }> = ({ kind }) => {
               <a className="btn outline" href="tel:+917702688776">
                 Call +91 77026 88776
               </a>
-              <a className="btn outline" href="mailto:neha.khan@sesit.in">
+              {/* <a className="btn outline" href="mailto:neha.khan@sesit.in">
                 Email neha.khan@sesit.in
-              </a>
+              </a> */}
             </div>
           </aside>
         </div>
