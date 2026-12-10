@@ -54,12 +54,18 @@ jobs:
           key: ${{ secrets.HOSTINGER_SSH_KEY }}
           script: |
             set -e
-            DEPLOY_PATH="${{ secrets.HOSTINGER_PATH }}"
+            DEPLOY_PATH="$(printf '%s' "${{ secrets.HOSTINGER_PATH }}" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
+            if [ -z "$DEPLOY_PATH" ]; then
+              echo "❌ HOSTINGER_PATH secret is empty"
+              exit 1
+            fi
             BACKUP_PATH="${DEPLOY_PATH}_backup_$(date +%Y%m%d_%H%M%S)"
             
             echo "📁 Creating backup..."
             if [ -d "$DEPLOY_PATH" ]; then
               cp -r "$DEPLOY_PATH" "$BACKUP_PATH"
+            else
+              mkdir -p "$DEPLOY_PATH"
             fi
             
             echo "🔧 Setting permissions..."
