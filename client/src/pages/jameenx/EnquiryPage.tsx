@@ -82,7 +82,7 @@ export const EnquiryPage: React.FC<{ kind: EnquiryKind }> = ({ kind }) => {
       `JameenX: ${subjectNames[kind]}` +
       (intentEl?.value ? ` - ${intentEl.value}` : "");
 
-    window.location.href = `mailto:neha.khan@sesit.in?subject=${encodeURIComponent(
+    window.location.href = `mailto:?subject=${encodeURIComponent(
       subject
     )}&body=${encodeURIComponent(lines.join("\n"))}`;
 
@@ -104,9 +104,8 @@ export const EnquiryPage: React.FC<{ kind: EnquiryKind }> = ({ kind }) => {
                   in. Press send and we'll get back to you.
                 </p>
                 <p>
-                  If nothing opened, email{" "}
-                  <a href="mailto:neha.khan@sesit.in">neha.khan@sesit.in</a> or
-                  call <a href="tel:+917702688776">+91 77026 88776</a>.
+                  If nothing opened, call{" "}
+                  <a href="tel:+917702688776">+91 77026 88776</a>.
                 </p>
                 <div className="actions">
                   <Link className="btn outline" to="/">
@@ -484,9 +483,8 @@ export const EnquiryPage: React.FC<{ kind: EnquiryKind }> = ({ kind }) => {
                       Send enquiry →
                     </button>
                     <p className="hint">
-                      This opens your email app with your details filled in,
-                      addressed to neha.khan@sesit.in. You can also call us on
-                      +91 77026 88776.
+                      This opens your email app with your details filled in. You
+                      can also call us on +91 77026 88776.
                     </p>
                   </div>
                 </div>
@@ -505,9 +503,6 @@ export const EnquiryPage: React.FC<{ kind: EnquiryKind }> = ({ kind }) => {
               <a className="btn outline" href="tel:+917702688776">
                 Call +91 77026 88776
               </a>
-              {/* <a className="btn outline" href="mailto:neha.khan@sesit.in">
-                Email neha.khan@sesit.in
-              </a> */}
             </div>
           </aside>
         </div>

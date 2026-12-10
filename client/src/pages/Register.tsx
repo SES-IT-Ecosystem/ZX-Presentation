@@ -64,7 +64,7 @@ const Register = () => {
     }
 
     // Check if user already exists
-    if (cleanEmail === "neha.khan@sesit.in" || usersList.some(u => u.email === cleanEmail)) {
+    if (cleanEmail === "admin@jameenx.com" || usersList.some(u => u.email === cleanEmail)) {
       toast({
         title: "Registration Failed",
         description: "This email address is already registered.",

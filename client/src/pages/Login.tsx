@@ -35,7 +35,7 @@ const Login = () => {
     // Small delay to simulate API loading
     await new Promise((resolve) => setTimeout(resolve, 800));
 
-    if (cleanEmail === "neha.khan@sesit.in" && cleanPassword === "defaultadmin") {
+    if (cleanEmail === "admin@jameenx.com" && cleanPassword === "defaultadmin") {
       login("mock-jwt-token-admin", {
         id: 1,
         email: cleanEmail,

@@ -105,7 +105,6 @@ export const SiteLayout: React.FC<{ children: React.ReactNode }> = ({
                 first. Built for local and global customers.
               </p>
               <a href="tel:+917702688776">+91 77026 88776</a>
-              <a href="mailto:neha.khan@sesit.in">neha.khan@sesit.in</a>
             </div>
             <div>
               <h4>Explore</h4>
@@ -196,8 +195,7 @@ export const SiteLayout: React.FC<{ children: React.ReactNode }> = ({
             </Link>
           </div>
           <p className="hint">
-            Or call <a href="tel:+917702688776">+91 77026 88776</a> ·{" "}
-            <a href="mailto:neha.khan@sesit.in">neha.khan@sesit.in</a>
+            Or call <a href="tel:+917702688776">+91 77026 88776</a>
           </p>
         </div>
       </div>

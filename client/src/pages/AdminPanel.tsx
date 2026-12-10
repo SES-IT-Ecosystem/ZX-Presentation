@@ -108,7 +108,7 @@ export default function AdminPanel() {
     setIsLoadingUsers(true);
     await new Promise((resolve) => setTimeout(resolve, 300));
     setUsers([
-      { id: 1, email: "neha.khan@sesit.in", role: "admin", is_active: true, created_at: new Date().toISOString() }
+      { id: 1, email: "admin@jameenx.com", role: "admin", is_active: true, created_at: new Date().toISOString() }
     ]);
     setIsLoadingUsers(false);
   };
@@ -191,7 +191,7 @@ export default function AdminPanel() {
           const category = r[4] || "Commercial spaces for offices - Hyd";
           const name = r[5] || "Neha Khan";
           const phone = r[6] || "918074655041";
-          const email = r[7] || "neha.khan@sesit.in";
+          const email = r[7] || "";
 
           return {
             id: `sheet-${index}-${Date.now()}`,
@@ -307,7 +307,7 @@ export default function AdminPanel() {
 
               {/* <div className="flex items-center gap-2">
                 <Badge className="bg-gold/10 text-gold border border-gold/30 px-3 py-1 rounded-full text-xs font-semibold uppercase">
-                  <Lock className="w-3 h-3 inline mr-1" /> {user?.email || "neha.khan@sesit.in"}
+                  <Lock className="w-3 h-3 inline mr-1" /> {user?.email || "admin@jameenx.com"}
                 </Badge>
                 <Button
                   variant="ghost"

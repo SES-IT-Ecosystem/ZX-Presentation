@@ -92,7 +92,7 @@ const Lease = () => {
           const category = r[4] || "Lease";
           const name = r[5] || "Neha Khan";
           const phone = r[6] || "918074655041";
-          const email = r[7] || "neha.khan@sesit.in";
+          const email = r[7] || "";
 
           return {
             id: `sheet-${index}-${Date.now()}`,
