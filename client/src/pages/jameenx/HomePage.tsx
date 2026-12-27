@@ -55,13 +55,12 @@ export const HomePage: React.FC = () => {
         : mode === "Rent"
           ? "/residential/rent"
           : mode === "Lease"
-            ? `/commercial/${
-                type === "Retail space"
-                  ? "retail"
-                  : type === "Managed workspace"
-                    ? "gcc"
-                    : "offices"
-              }`
+            ? `/commercial/${type === "Retail space"
+              ? "retail"
+              : type === "Managed workspace"
+                ? "gcc"
+                : "offices"
+            }`
             : mode === "Invest"
               ? "/invest/opportunities"
               : "/management/request";
@@ -72,6 +71,27 @@ export const HomePage: React.FC = () => {
 
   return (
     <>
+      <PageSection
+        title=""
+        subtitle=""
+      >
+        <div className="video-showcase">
+          <div className="video-frame">
+            <video controls playsInline preload="metadata">
+              <source
+                src="/Golden%20Nirvan%20County%20-%20Premium%20Sales%20Film_1080p%20(2).mp4"
+                type="video/mp4"
+              />
+              Your browser does not support the video tag.
+            </video>
+          </div>
+          <div>Golden Nirvan County</div>
+          <Link className="btn gold" to="/grd-india">
+            Know more →
+          </Link>
+        </div>
+      </PageSection>
+
       <section className="hero">
         <div className="wrap hero-grid">
           <div>

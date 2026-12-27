@@ -13,6 +13,7 @@ import { EnquiryPage } from "./pages/jameenx/EnquiryPage";
 import { AboutPage } from "./pages/jameenx/AboutPage";
 import { ArticlePage, InsightsPage } from "./pages/jameenx/InsightsPage";
 import { PartnersPage } from "./pages/jameenx/PartnersPage";
+import { GrdIndiaPage } from "./pages/jameenx/GrdIndiaPage";
 import { NotFoundPage } from "./pages/jameenx/NotFoundPage";
 
 const App: React.FC = () => (
@@ -75,6 +76,7 @@ const App: React.FC = () => (
         <Route path="/insights" element={<InsightsPage />} />
         <Route path="/insights/:id" element={<ArticlePage />} />
         <Route path="/partners" element={<PartnersPage />} />
+        <Route path="/grd-india" element={<GrdIndiaPage />} />
         <Route
           path="/partners/request"
           element={<EnquiryPage kind="partner" />}

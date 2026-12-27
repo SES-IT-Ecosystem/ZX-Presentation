@@ -45,7 +45,6 @@ dist-ssr
 /storage
 
 # Large media/presentation assets
-*.mp4
 *.pptx
 *.ppt
 *.pdf
