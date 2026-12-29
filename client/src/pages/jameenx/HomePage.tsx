@@ -115,8 +115,14 @@ export const HomePage: React.FC = () => {
               </Link>
             </div>
           </div>
-          <div className="hero-art">
-            <CityArt type="city" />
+          <div className="hero-art hero-photo">
+            <img
+              className="art"
+              src="/assets/img/jameenx-campus.webp"
+              alt="Glass office towers set among trees, with a JameenX sign at the entrance"
+              width={1536}
+              height={1024}
+            />
             <div className="art-label">HYDERABAD · ARCHITECTURAL CONCEPT</div>
           </div>
         </div>

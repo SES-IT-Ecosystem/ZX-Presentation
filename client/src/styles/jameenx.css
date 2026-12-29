@@ -235,6 +235,11 @@ img {
     inset: 0
 }
 
+.hero-photo .art {
+    object-fit: cover;
+    object-position: center 70%
+}
+
 .art-label {
     position: absolute;
     bottom: 15px;
@@ -245,6 +250,12 @@ img {
     border-radius: 4px;
     font-size: 11px;
     font-weight: bold
+}
+
+/* Bottom right, clear of the sign in the photo */
+.hero-photo .art-label {
+    left: auto;
+    right: 16px
 }
 
 .search-shell {
@@ -933,6 +944,11 @@ textarea {
         border-radius: 32px 5px 5px 5px
     }
 
+    .hero-photo {
+        height: auto;
+        aspect-ratio: 16 / 9
+    }
+
     .search-fields {
         grid-template-columns: 1fr 1fr
     }
@@ -1012,6 +1028,18 @@ textarea {
 
     .hero-art {
         height: 210px
+    }
+
+    .hero-photo {
+        height: auto
+    }
+
+    .hero-photo .art-label {
+        top: 10px;
+        right: 10px;
+        bottom: auto;
+        padding: 5px 8px;
+        font-size: 9px
     }
 
     .section {
