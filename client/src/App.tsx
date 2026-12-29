@@ -1,6 +1,7 @@
-import React from "react";
-import { HashRouter, Routes, Route } from "react-router-dom";
+import React, { Suspense, lazy } from "react";
+import { HashRouter, Outlet, Routes, Route } from "react-router-dom";
 import { SiteLayout } from "./components/SiteLayout";
+import { ListingsProvider } from "./context/ListingsContext";
 import { HomePage } from "./pages/jameenx/HomePage";
 import { LandingPage } from "./pages/jameenx/LandingPage";
 import { BrowsePage } from "./pages/jameenx/BrowsePage";
@@ -16,10 +17,29 @@ import { PartnersPage } from "./pages/jameenx/PartnersPage";
 import { GrdIndiaPage } from "./pages/jameenx/GrdIndiaPage";
 import { NotFoundPage } from "./pages/jameenx/NotFoundPage";
 
+// Loaded only when someone opens the portal, so visitors never download it.
+const AdminPortal = lazy(() => import("./pages/portal/AdminPortal"));
+
+const PublicSite: React.FC = () => (
+  <ListingsProvider>
+    <SiteLayout>
+      <Outlet />
+    </SiteLayout>
+  </ListingsProvider>
+);
+
 const App: React.FC = () => (
   <HashRouter>
-    <SiteLayout>
-      <Routes>
+    <Routes>
+      <Route
+        path="/admin/*"
+        element={
+          <Suspense fallback={null}>
+            <AdminPortal />
+          </Suspense>
+        }
+      />
+      <Route element={<PublicSite />}>
         <Route path="/" element={<HomePage />} />
         <Route
           path="/residential"
@@ -82,8 +102,8 @@ const App: React.FC = () => (
           element={<EnquiryPage kind="partner" />}
         />
         <Route path="*" element={<NotFoundPage />} />
-      </Routes>
-    </SiteLayout>
+      </Route>
+    </Routes>
   </HashRouter>
 );
 

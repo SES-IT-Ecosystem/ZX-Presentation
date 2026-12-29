@@ -71,3 +71,14 @@ Yes, you can!
 To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
 
 Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+
+## Admin portal and enquiries
+
+- The portal is at `/admin`. It manages listings and shows website enquiries.
+- `public/api/index.php` is the backend. It needs PHP 7.4+ with `pdo_sqlite` and `gd`.
+- The database and sessions live in `jameenx-data`, next to the web root and outside it. Deploys do not touch it. **Back it up**: it holds every lead and listing.
+- Uploaded photos are stored in `/uploads/listings` in the web root.
+- The database is filled from `src/data/listings.json` the first time the API runs. After that, edit listings in the portal, not in that file.
+- To set or reset the password, use the button on the sign-in page. The link is emailed to `ADMIN_EMAIL` and also written to `jameenx-data/password-link.txt`.
+- An enquiry is emailed to `ADMIN_EMAIL` only if it cannot be saved in the portal.
+- `npm run dev` has no PHP, so it shows the listings from `listings.json` and the portal is unavailable.
