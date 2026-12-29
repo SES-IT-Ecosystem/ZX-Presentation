@@ -565,6 +565,11 @@ textarea {
     gap: 25px
 }
 
+/* Let columns shrink so .thumbs scrolls instead of widening the page */
+.detail > * {
+    min-width: 0
+}
+
 .detail .pic {
     height: 370px;
     border-radius: 10px
