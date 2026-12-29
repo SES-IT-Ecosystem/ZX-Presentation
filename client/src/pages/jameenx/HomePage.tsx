@@ -3,7 +3,8 @@ import { Link, useNavigate } from "react-router-dom";
 import { CityArt } from "../../components/CityArt";
 import { PageSection, ServiceCard } from "../../components/PageSection";
 import { PropertyCard } from "../../components/PropertyCard";
-import { listings, locs, locsOf } from "../../data/listings";
+import { useListings } from "../../context/ListingsContext";
+import { locs, locsOf } from "../../data/listings";
 
 type SearchMode = "Buy" | "Rent" | "Lease" | "Invest" | "Manage";
 
@@ -34,6 +35,7 @@ const differenceSteps = [
 
 export const HomePage: React.FC = () => {
   const navigate = useNavigate();
+  const { listings } = useListings();
   const [mode, setMode] = useState<SearchMode>("Buy");
   const [loc, setLoc] = useState("All Hyderabad");
   const [type, setType] = useState("Any property");

@@ -2,10 +2,12 @@ import React, { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { PageHeader } from "../../components/PageSection";
 import { PropertyMedia } from "../../components/PropertyCard";
-import { badgeText, listings, propertyPrice } from "../../data/listings";
+import { useListings } from "../../context/ListingsContext";
+import { badgeText, propertyPrice } from "../../data/listings";
 
 export const PropertyDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
+  const { listings, loading } = useListings();
   const p = listings.find((x) => x.id === id);
   const [activeIdx, setActiveIdx] = useState(0);
 
@@ -17,8 +19,8 @@ export const PropertyDetailPage: React.FC = () => {
     return (
       <PageHeader
         kicker="Property"
-        title="Property not found"
-        subtitle="Return to the property search."
+        title={loading ? "Loading property…" : "Property not found"}
+        subtitle={loading ? "" : "Return to the property search."}
       />
     );
   }

@@ -1,7 +1,10 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { PageHeader } from "../../components/PageSection";
+import { WhatsAppIcon } from "../../components/WhatsAppIcon";
 import { locs } from "../../data/listings";
+import { api } from "../../lib/api";
+import { enquiryMessage, whatsappLink } from "../../lib/whatsapp";
 
 export type EnquiryKind =
   | "contact"
@@ -47,46 +50,83 @@ const subjectNames: Record<EnquiryKind, string> = {
   partner: "Partner with us",
 };
 
+interface Answer {
+  name: string;
+  label: string;
+  value: string;
+}
+
+/** Every answered question on the form, with the label the visitor saw. */
+const readAnswers = (form: HTMLFormElement): Answer[] =>
+  [
+    ...form.querySelectorAll<
+      HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
+    >("input,select,textarea"),
+  ]
+    .filter((el) => el.name && el.name !== "leave_blank" && el.value.trim())
+    .map((el) => ({
+      name: el.name,
+      label: (el.labels?.[0]?.textContent ?? el.name).replace(/\s*\*\s*$/, ""),
+      value: el.value.trim(),
+    }));
+
+const buildMessage = (kind: EnquiryKind, answers: Answer[]): string =>
+  enquiryMessage(
+    subjectNames[kind],
+    answers.map((a) => [a.label, a.value])
+  );
+
 export const EnquiryPage: React.FC<{ kind: EnquiryKind }> = ({ kind }) => {
   const [searchParams] = useSearchParams();
+  const formRef = useRef<HTMLFormElement>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
+  const [sentMessage, setSentMessage] = useState("");
 
   useEffect(() => {
     setSubmitted(false);
+    setError("");
   }, [kind, searchParams]);
 
   const [heading, sub] = titles[kind];
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
-    const lines: string[] = [];
+    const answers = readAnswers(form);
+    const valueOf = (name: string) =>
+      answers.find((a) => a.name === name)?.value ?? "";
 
-    form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(
-      "input,select,textarea"
-    ).forEach((el) => {
-      if (!el.name || !el.value) return;
-      const div = el.closest("div");
-      const label = div?.querySelector("label");
-      const key = label
-        ? label.textContent?.replace(/\s*\*\s*$/, "") || el.name
-        : el.name;
-      lines.push(`${key}: ${el.value}`);
-    });
+    setSending(true);
+    setError("");
+    try {
+      await api.sendEnquiry({
+        kind,
+        name: valueOf("name"),
+        email: valueOf("email"),
+        phone: valueOf("phone"),
+        details: answers
+          .filter((a) => !["name", "email", "phone"].includes(a.name))
+          .map((a) => [a.label, a.value]),
+        website: new FormData(form).get("leave_blank")?.toString() ?? "",
+      });
+      setSentMessage(buildMessage(kind, answers));
+      setSubmitted(true);
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setSending(false);
+    }
+  };
 
-    const intentEl = form.elements.namedItem("intent") as
-      | HTMLSelectElement
-      | HTMLInputElement
-      | null;
-    const subject =
-      `JameenX: ${subjectNames[kind]}` +
-      (intentEl?.value ? ` - ${intentEl.value}` : "");
-
-    window.location.href = `mailto:?subject=${encodeURIComponent(
-      subject
-    )}&body=${encodeURIComponent(lines.join("\n"))}`;
-
-    setSubmitted(true);
+  const openWhatsApp = () => {
+    if (!formRef.current) return;
+    window.open(
+      whatsappLink(buildMessage(kind, readAnswers(formRef.current))),
+      "_blank",
+      "noopener"
+    );
   };
 
   return (
@@ -98,23 +138,32 @@ export const EnquiryPage: React.FC<{ kind: EnquiryKind }> = ({ kind }) => {
           <div className="card form-card">
             {submitted ? (
               <div className="success">
-                <h3>Your email is ready to send</h3>
+                <h3>Thank you, we have your enquiry</h3>
                 <p>
-                  Your email app should have opened with your enquiry filled
-                  in. Press send and we'll get back to you.
-                </p>
-                <p>
-                  If nothing opened, call{" "}
+                  Our team will get back to you. For a quicker reply, send us
+                  the same details on WhatsApp or call{" "}
                   <a href="tel:+917702688776">+91 77026 88776</a>.
                 </p>
                 <div className="actions">
+                  <a
+                    className="btn whatsapp"
+                    href={whatsappLink(sentMessage)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <WhatsAppIcon /> Send on WhatsApp
+                  </a>
                   <Link className="btn outline" to="/">
                     Return home
                   </Link>
                 </div>
               </div>
             ) : (
-              <form key={`${kind}-${searchParams.toString()}`} onSubmit={handleSubmit}>
+              <form
+                key={`${kind}-${searchParams.toString()}`}
+                ref={formRef}
+                onSubmit={handleSubmit}
+              >
                 <h3>Your details</h3>
                 <div className="form-grid">
                   <div>
@@ -478,13 +527,43 @@ export const EnquiryPage: React.FC<{ kind: EnquiryKind }> = ({ kind }) => {
                     />
                   </div>
 
+                  {/* Hidden from people; bots that fill it in are ignored. */}
+                  <div className="trap" aria-hidden="true">
+                    <label htmlFor="enq-blank">Leave this empty</label>
+                    <input
+                      id="enq-blank"
+                      name="leave_blank"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                    />
+                  </div>
+
                   <div className="full">
-                    <button className="btn gold" type="submit">
-                      Send enquiry →
-                    </button>
+                    {error && (
+                      <p className="form-error" role="alert">
+                        {error}
+                      </p>
+                    )}
+                    <div className="actions form-actions">
+                      <button
+                        className="btn gold"
+                        type="submit"
+                        disabled={sending}
+                      >
+                        {sending ? "Sending…" : "Send enquiry →"}
+                      </button>
+                      <button
+                        className="btn whatsapp"
+                        type="button"
+                        onClick={openWhatsApp}
+                      >
+                        <WhatsAppIcon /> Send on WhatsApp
+                      </button>
+                    </div>
                     <p className="hint">
-                      This opens your email app with your details filled in. You
-                      can also call us on +91 77026 88776.
+                      We use your details only to reply to this enquiry. You can
+                      also call us on +91 77026 88776.
                     </p>
                   </div>
                 </div>

@@ -6,10 +6,12 @@ import {
   ServiceCard,
 } from "../../components/PageSection";
 import { PropertyCard } from "../../components/PropertyCard";
-import { PropertyKind, listings } from "../../data/listings";
+import { useListings } from "../../context/ListingsContext";
+import { PropertyKind } from "../../data/listings";
 
 export const LandingPage: React.FC<{ kind: PropertyKind }> = ({ kind }) => {
   const isRes = kind === "Residential";
+  const { listings } = useListings();
   const matching = listings.filter((p) => p.kind === kind).slice(0, 3);
 
   return (

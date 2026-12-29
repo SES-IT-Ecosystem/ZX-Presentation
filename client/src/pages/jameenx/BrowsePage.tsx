@@ -2,10 +2,11 @@ import React, { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { PageHeader } from "../../components/PageSection";
 import { PropertyCard } from "../../components/PropertyCard";
+import { useListings } from "../../context/ListingsContext";
 import {
+  Listing,
   PropertyIntent,
   PropertyKind,
-  listings,
   locsOf,
 } from "../../data/listings";
 
@@ -29,6 +30,7 @@ export const BrowsePage: React.FC<{
 }> = ({ kind, intent }) => {
   const [searchParams] = useSearchParams();
   const isRes = kind === "Residential";
+  const { listings, loading } = useListings();
 
   const [loc, setLoc] = useState(searchParams.get("loc") || "All Hyderabad");
   const [type, setType] = useState(
@@ -61,7 +63,7 @@ export const BrowsePage: React.FC<{
   };
 
   const filtered = useMemo(() => {
-    const isOwn = (p: (typeof listings)[number]) =>
+    const isOwn = (p: Listing) =>
       p.kind === kind && p.intent === intent;
 
     let list = [...listings.filter(isOwn), ...listings.filter((p) => !isOwn(p))];
@@ -85,7 +87,7 @@ export const BrowsePage: React.FC<{
     }
 
     return list;
-  }, [kind, intent, isRes, loc, type, maxPrice, minArea, bhk, fit, sort]);
+  }, [listings, kind, intent, isRes, loc, type, maxPrice, minArea, bhk, fit, sort]);
 
   const title = isRes
     ? `Homes for ${intent === "buy" ? "sale" : "rent"}`
@@ -244,8 +246,9 @@ export const BrowsePage: React.FC<{
             <div>
               <div className="results-top">
                 <strong id="count">
-                  {filtered.length}{" "}
-                  {filtered.length === 1 ? "property" : "properties"}
+                  {loading
+                    ? "Loading properties…"
+                    : `${filtered.length} ${filtered.length === 1 ? "property" : "properties"}`}
                 </strong>
                 <select
                   id="sort"
@@ -268,7 +271,7 @@ export const BrowsePage: React.FC<{
               <div id="result-cards" className="grid g2">
                 {filtered.length > 0 ? (
                   filtered.map((p) => <PropertyCard key={p.id} listing={p} />)
-                ) : (
+                ) : loading ? null : (
                   <div className="empty full">
                     <h3>Nothing listed here right now</h3>
                     <p>

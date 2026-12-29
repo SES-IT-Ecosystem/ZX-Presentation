@@ -1,6 +1,9 @@
 RewriteEngine On
 RewriteBase /
 
+# Short address for the admin portal
+RewriteRule ^admin/?$ /#/admin [R=302,NE,L]
+
 # React Router support
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d

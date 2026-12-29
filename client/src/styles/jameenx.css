@@ -167,6 +167,34 @@ img {
     background: white
 }
 
+.btn.whatsapp {
+    background: #0b7a43;
+    color: white
+}
+
+.btn:disabled {
+    opacity: .6;
+    cursor: default
+}
+
+.form-actions {
+    margin-top: 0
+}
+
+.form-error {
+    background: #fdf0ee;
+    border: 1px solid #efc4bd;
+    color: #8c2415;
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin-bottom: 14px
+}
+
+.trap {
+    position: absolute;
+    left: -9999px
+}
+
 .btn.light {
     background: white;
     color: var(--navy)

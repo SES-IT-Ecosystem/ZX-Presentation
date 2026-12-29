@@ -2,10 +2,11 @@ import React from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { PageHeader, PageSection } from "../../components/PageSection";
 import { PropertyCard } from "../../components/PropertyCard";
-import { listings } from "../../data/listings";
+import { useListings } from "../../context/ListingsContext";
 
 export const InvestPage: React.FC = () => {
   const [searchParams] = useSearchParams();
+  const { listings, loading } = useListings();
   const typeParam = searchParams.get("type");
   const locParam = searchParams.get("loc");
   const budgetParam = searchParams.get("budget");
@@ -59,7 +60,7 @@ export const InvestPage: React.FC = () => {
         </div>
 
         <div className="grid g3">
-          {filtered.length > 0 ? (
+          {loading ? null : filtered.length > 0 ? (
             filtered.map((p) => (
               <div key={p.id}>
                 <PropertyCard listing={p} />
