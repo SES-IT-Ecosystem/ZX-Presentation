@@ -288,7 +288,7 @@ function staticPage(string $path, array $meta): array
         'index' => ($meta[2] ?? '') !== 'noindex',
         'html' => content('rendered')[$path] ?? null,
         'after' => $main,
-        'graph' => $crumbs ? [breadcrumbs($crumbs)] : [],
+        'graph' => $crumbs ? [breadcrumbs($crumbs)] : [faqSchema(content('home-faqs'))],
     ];
 }
 

@@ -28,6 +28,9 @@ export const PropertyMedia: React.FC<{ listing: Listing }> = ({ listing }) => {
   );
 };
 
+/** Less any stray dash or comma at the end. */
+const tidyTitle = (p: Listing) => p.title.replace(/[\s\-–|,.]+$/, "");
+
 const listingPath = (p: Listing) => p.url ?? `/property/${p.id}`;
 
 /** The same card as cards() in public/api/site.php. */
@@ -44,7 +47,7 @@ export const PropertyCard: React.FC<{ listing: Listing }> = ({ listing }) => (
       </div>
       <h3>
         <Link reloadDocument to={listingPath(listing)}>
-          {listing.title}
+          {tidyTitle(listing)}
         </Link>
       </h3>
       <div className="price">{propertyPrice(listing)}</div>

@@ -6,7 +6,7 @@ import { render } from "../dist-ssr/entry-server.js";
 const from = new URL("../src/data/site/", import.meta.url);
 const to = new URL("../dist/api/site/", import.meta.url);
 mkdirSync(to, { recursive: true });
-for (const name of ["pages", "categories", "localities", "articles"])
+for (const name of ["pages", "categories", "localities", "articles", "home-faqs"])
   copyFileSync(new URL(`${name}.json`, from), new URL(`${name}.json`, to));
 
 const rendered = { shell: render("/server-page") };
