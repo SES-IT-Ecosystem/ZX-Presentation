@@ -1,15 +1,24 @@
+DirectoryIndex index.php
+Options -Indexes
+
 RewriteEngine On
 RewriteBase /
 
-# Short address for the admin portal
-RewriteRule ^admin/?$ /#/admin [R=302,NE,L]
+# One address for the site
+RewriteCond %{HTTP_HOST} ^www\.jameenx\.com$ [NC]
+RewriteRule ^ https://jameenx.com%{REQUEST_URI} [R=301,NE,L]
+RewriteCond %{THE_REQUEST} \s/index\.(html|php)[\s?]
+RewriteRule ^index\.(html|php)$ / [R=301,L]
 
-# React Router support
+# The API has its own rules
+RewriteRule ^api/ - [L]
+
+# Every page goes through index.php. Real files are served as they are.
+RewriteRule ^index\.php$ - [L]
 RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^ index.html [QSA,L]
+RewriteRule ^ index.php [QSA,L]
 
 # Cache static assets
-<FilesMatch "\.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2)$">
+<FilesMatch "\.(js|css|png|jpg|jpeg|webp|gif|ico|svg|woff|woff2)$">
   Header set Cache-Control "max-age=31536000, immutable"
 </FilesMatch>

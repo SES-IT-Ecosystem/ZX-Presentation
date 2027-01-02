@@ -1,9 +1,12 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { Link, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { ApiError, api } from "../../lib/api";
+import { ArticleForm } from "./ArticleForm";
+import { ArticlesPanel } from "./ArticlesPanel";
 import { LeadsPanel } from "./LeadsPanel";
 import { ListingForm } from "./ListingForm";
 import { ListingsPanel } from "./ListingsPanel";
+import { SettingsPanel } from "./SettingsPanel";
 import { SetPassword, SignIn } from "./SignIn";
 import "./portal.css";
 
@@ -45,16 +48,7 @@ const AdminPortal: React.FC = () => {
       .catch((e) => window.alert(explain(e)));
   };
 
-  if (pathname.startsWith("/admin/password/")) {
-    return (
-      <Routes>
-        <Route
-          path="password/:token"
-          element={<SetPassword onDone={signedIn} />}
-        />
-      </Routes>
-    );
-  }
+  if (pathname === "/admin/password") return <SetPassword onDone={signedIn} />;
 
   if (session === "checking") return <p className="portal-wait">Loading…</p>;
 
@@ -86,10 +80,12 @@ const AdminPortal: React.FC = () => {
   return (
     <div className="portal">
       <header className="portal-head">
-        <img src="/assets/img/logo-header.jpg" alt="JameenX" />
+        <img src="/assets/img/logo-header.webp" alt="JameenX" />
         <nav aria-label="Admin">
           {tab("/admin/leads", "Leads")}
           {tab("/admin/listings", "Listings")}
+          {tab("/admin/articles", "Articles")}
+          {tab("/admin/settings", "Settings")}
         </nav>
         <div className="portal-side">
           <a href="/" target="_blank" rel="noreferrer">
@@ -112,6 +108,16 @@ const AdminPortal: React.FC = () => {
             path="listings/:id"
             element={<ListingForm key={pathname} explain={explain} />}
           />
+          <Route path="articles" element={<ArticlesPanel explain={explain} />} />
+          <Route
+            path="articles/new"
+            element={<ArticleForm key="new" explain={explain} />}
+          />
+          <Route
+            path="articles/:slug"
+            element={<ArticleForm key={pathname} explain={explain} />}
+          />
+          <Route path="settings" element={<SettingsPanel explain={explain} />} />
           <Route path="*" element={<Navigate to="/admin/leads" replace />} />
         </Routes>
       </main>

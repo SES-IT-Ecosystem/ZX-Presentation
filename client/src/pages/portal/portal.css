@@ -289,6 +289,30 @@
     margin-bottom: 8px
 }
 
+.faq-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    margin-bottom: 16px
+}
+
+.faq-row textarea {
+    grid-column: 1;
+    margin: 0
+}
+
+.listing-form .hint.after {
+    margin: 0 0 14px
+}
+
+.form-grid.checked {
+    margin-top: 20px
+}
+
+.setting {
+    margin-bottom: 20px
+}
+
 .photo-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));

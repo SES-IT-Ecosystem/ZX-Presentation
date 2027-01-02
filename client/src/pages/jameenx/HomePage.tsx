@@ -4,7 +4,7 @@ import { CityArt } from "../../components/CityArt";
 import { PageSection, ServiceCard } from "../../components/PageSection";
 import { PropertyCard } from "../../components/PropertyCard";
 import { useListings } from "../../context/ListingsContext";
-import { locs, locsOf } from "../../data/listings";
+import { locsOf } from "../../data/listings";
 
 type SearchMode = "Buy" | "Rent" | "Lease" | "Invest" | "Manage";
 
@@ -24,6 +24,41 @@ const budgetOptions = [
   "Up to ₹1 crore",
   "Up to ₹2 crore",
   "Above ₹2 crore",
+];
+
+const searchCategories = [
+  ["Buy Property", "/hyderabad/property-for-sale"],
+  ["Rent Property", "/residential/rent"],
+  ["Office Spaces", "/hyderabad/office-space-for-rent"],
+  ["Shops & Showrooms", "/hyderabad/retail-space-for-lease"],
+  ["Food Courts & Restaurants", "/hyderabad/food-court-space"],
+  ["IT Park Leasing", "/hyderabad/it-park-leasing"],
+  ["GCC & Corporate Services", "/hyderabad/gcc-office-space"],
+  ["Residential Properties", "/residential"],
+  ["Post Your Property", "/list-property"],
+  ["Submit Your Requirement", "/commercial/requirement"],
+] as const;
+
+/** Each has its own page. Details are in src/data/site/localities.json. */
+const localities = [
+  "Gachibowli",
+  "Financial District",
+  "Kokapet",
+  "HITEC City",
+  "Madhapur",
+  "Knowledge City",
+  "Jubilee Hills",
+  "Banjara Hills",
+  "Kondapur",
+  "Nanakramguda",
+  "Raidurg",
+  "Narsingi",
+  "Miyapur",
+  "Madinaguda",
+  "Kukatpally",
+  "Ameerpet",
+  "Begumpet",
+  "Shamshabad",
 ];
 
 const differenceSteps = [
@@ -79,7 +114,12 @@ export const HomePage: React.FC = () => {
       >
         <div className="video-showcase">
           <div className="video-frame">
-            <video controls playsInline preload="metadata">
+            <video
+              controls
+              playsInline
+              preload="none"
+              poster="/assets/img/golden-nirvan-poster.webp"
+            >
               <source
                 src="/Golden%20Nirvan%20County%20-%20Premium%20Sales%20Film_1080p%20(2).mp4"
                 type="video/mp4"
@@ -98,15 +138,15 @@ export const HomePage: React.FC = () => {
         <div className="wrap hero-grid">
           <div>
             <div className="eyebrow">Hyderabad real estate · local expertise</div>
-            <h1>
-              Find your space.
-              <br />
-              <span>Build your future.</span>
+            <h1 className="long">
+              Find Office Spaces, Retail Shops and Properties for Rent or Sale in{" "}
+              <span>Hyderabad</span>
             </h1>
             <p>
-              Discover exceptional homes, corporate spaces and investment
-              opportunities — with a partner who stays with you beyond the
-              transaction.
+              JameenX is a Hyderabad-based real estate advisory and property
+              discovery platform specialising in commercial office leasing, GCC
+              establishment, Grade A IT parks, retail shops, restaurants, food
+              courts, showrooms and residential properties.
             </p>
             <div className="actions">
               <Link className="btn outline" to="/commercial">
@@ -121,6 +161,8 @@ export const HomePage: React.FC = () => {
             <img
               className="art"
               src="/assets/img/jameenx-campus.webp"
+              srcSet="/assets/img/jameenx-campus-800.webp 800w, /assets/img/jameenx-campus.webp 1536w"
+              sizes="(max-width: 840px) 100vw, 50vw"
               alt="Glass office towers set among trees, with a JameenX sign at the entrance"
               width={1536}
               height={1024}
@@ -202,6 +244,34 @@ export const HomePage: React.FC = () => {
           </form>
         </div>
       </div>
+
+      <PageSection title="What are you looking for?">
+        <div className="intro">
+          <p>
+            Explore commercial and residential opportunities across Gachibowli,
+            HITEC City, Madhapur, Financial District, Kokapet, Kondapur, Jubilee
+            Hills and other Hyderabad locations.
+          </p>
+          <p>
+            Whether you're establishing a corporate office, expanding a retail
+            brand, opening a restaurant or looking for your next home, JameenX
+            helps you discover suitable properties and connect with our real
+            estate advisory team.
+          </p>
+        </div>
+        <div className="chips">
+          {searchCategories.map(([label, to]) => (
+            <Link
+              key={label}
+              className="chip"
+              to={to}
+              reloadDocument={to.startsWith("/hyderabad")}
+            >
+              {label}
+            </Link>
+          ))}
+        </div>
+      </PageSection>
 
       <PageSection
         title="Real estate, made personal."
@@ -288,11 +358,12 @@ export const HomePage: React.FC = () => {
         subtitle="Find a location that fits your life or business."
       >
         <div className="chips">
-          {locs.map((l) => (
+          {localities.map((l) => (
             <Link
               key={l}
               className="chip"
-              to={`/residential/buy?loc=${encodeURIComponent(l)}`}
+              to={`/hyderabad/${l.toLowerCase().replace(/ /g, "-")}`}
+              reloadDocument
             >
               {l}
             </Link>

@@ -4,6 +4,7 @@ import { PageHeader } from "../../components/PageSection";
 import { WhatsAppIcon } from "../../components/WhatsAppIcon";
 import { locs } from "../../data/listings";
 import { api } from "../../lib/api";
+import { track, visitDetails } from "../../lib/track";
 import { enquiryMessage, whatsappLink } from "../../lib/whatsapp";
 
 export type EnquiryKind =
@@ -106,11 +107,15 @@ export const EnquiryPage: React.FC<{ kind: EnquiryKind }> = ({ kind }) => {
         name: valueOf("name"),
         email: valueOf("email"),
         phone: valueOf("phone"),
-        details: answers
-          .filter((a) => !["name", "email", "phone"].includes(a.name))
-          .map((a) => [a.label, a.value]),
+        details: [
+          ...answers
+            .filter((a) => !["name", "email", "phone"].includes(a.name))
+            .map((a): [string, string] => [a.label, a.value]),
+          ...visitDetails(),
+        ],
         website: new FormData(form).get("leave_blank")?.toString() ?? "",
       });
+      track("generate_lead", { form: kind });
       setSentMessage(buildMessage(kind, answers));
       setSubmitted(true);
     } catch (err) {
@@ -122,6 +127,7 @@ export const EnquiryPage: React.FC<{ kind: EnquiryKind }> = ({ kind }) => {
 
   const openWhatsApp = () => {
     if (!formRef.current) return;
+    track("whatsapp_click", { page: window.location.pathname });
     window.open(
       whatsappLink(buildMessage(kind, readAnswers(formRef.current))),
       "_blank",

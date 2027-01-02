@@ -1,5 +1,6 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import pages from "../data/site/pages.json";
 
 const navItems = [
   { to: "/residential", label: "Residential" },
@@ -14,13 +15,21 @@ export const SiteLayout: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
   const { pathname, search } = useLocation();
+  const firstPage = useRef(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const [conciergeOpen, setConciergeOpen] = useState(false);
 
   useEffect(() => {
     setMenuOpen(false);
     setConciergeOpen(false);
+    // On the first page the browser already has the right place and title.
+    if (firstPage.current) {
+      firstPage.current = false;
+      return;
+    }
     window.scrollTo(0, 0);
+    const title = (pages as Record<string, string[]>)[pathname]?.[0];
+    if (title) document.title = title;
   }, [pathname, search]);
 
   useEffect(() => {
@@ -51,8 +60,10 @@ export const SiteLayout: React.FC<{ children: React.ReactNode }> = ({
           <Link to="/" aria-label="JameenX home">
             <img
               className="logo"
-              src="/assets/img/logo-header.jpg"
+              src="/assets/img/logo-header.webp"
               alt="JameenX Real Estate Advisory Investments"
+              width={450}
+              height={150}
             />
           </Link>
           <nav className="nav" aria-label="Main navigation">
@@ -60,6 +71,7 @@ export const SiteLayout: React.FC<{ children: React.ReactNode }> = ({
               <Link
                 key={item.to}
                 to={item.to}
+                reloadDocument={item.to === "/insights"}
                 className={pathname.startsWith(item.to) ? "active" : undefined}
               >
                 {item.label}
@@ -81,7 +93,11 @@ export const SiteLayout: React.FC<{ children: React.ReactNode }> = ({
         </div>
         <nav className={`menu-mobile${menuOpen ? " open" : ""}`}>
           {navItems.map((item) => (
-            <Link key={item.to} to={item.to}>
+            <Link
+              key={item.to}
+              to={item.to}
+              reloadDocument={item.to === "/insights"}
+            >
               {item.label}
             </Link>
           ))}
@@ -97,8 +113,11 @@ export const SiteLayout: React.FC<{ children: React.ReactNode }> = ({
             <div>
               <img
                 className="logo"
-                src="/assets/img/logo-header.jpg"
+                src="/assets/img/logo-header.webp"
                 alt="JameenX"
+                width={450}
+                height={150}
+                loading="lazy"
               />
               <p>
                 Connecting people, properties and possibilities. Hyderabad
@@ -108,6 +127,9 @@ export const SiteLayout: React.FC<{ children: React.ReactNode }> = ({
             </div>
             <div>
               <h4>Explore</h4>
+              <Link to="/hyderabad" reloadDocument>
+                All types and areas
+              </Link>
               <Link to="/residential/buy">Buy a home</Link>
               <Link to="/residential/rent">Rent a home</Link>
               <Link to="/commercial/offices">Corporate offices</Link>
@@ -123,12 +145,12 @@ export const SiteLayout: React.FC<{ children: React.ReactNode }> = ({
             <div>
               <h4>JameenX</h4>
               <Link to="/about">About us</Link>
-              <Link to="/insights">Insights</Link>
+              <Link to="/insights" reloadDocument>Insights</Link>
               <Link to="/contact">Contact us</Link>
             </div>
           </div>
           <div className="footer-bottom">
-            <span>© 2026 JameenX</span>
+            <span>© {new Date().getFullYear()} JameenX</span>
             <span>Hyderabad, Telangana</span>
           </div>
         </div>

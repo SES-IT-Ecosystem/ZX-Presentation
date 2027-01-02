@@ -28,6 +28,9 @@ export const PropertyMedia: React.FC<{ listing: Listing }> = ({ listing }) => {
   );
 };
 
+const listingPath = (p: Listing) => p.url ?? `/property/${p.id}`;
+
+/** The same card as cards() in public/api/site.php. */
 export const PropertyCard: React.FC<{ listing: Listing }> = ({ listing }) => (
   <article className="card property">
     <div className="pic">
@@ -39,14 +42,18 @@ export const PropertyCard: React.FC<{ listing: Listing }> = ({ listing }) => (
         {listing.loc ? `${listing.loc} · ` : ""}
         {listing.type}
       </div>
-      <h3>{listing.title}</h3>
+      <h3>
+        <Link reloadDocument to={listingPath(listing)}>
+          {listing.title}
+        </Link>
+      </h3>
       <div className="price">{propertyPrice(listing)}</div>
       <div className="facts">
         {listing.facts.slice(0, 2).map((f) => (
           <span key={f}>{f}</span>
         ))}
       </div>
-      <Link className="link" to={`/property/${listing.id}`}>
+      <Link className="link" reloadDocument to={listingPath(listing)}>
         View property →
       </Link>
     </div>

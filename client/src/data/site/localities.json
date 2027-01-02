@@ -1,0 +1,203 @@
+[
+  {
+    "slug": "gachibowli",
+    "name": "Gachibowli",
+    "intro": "Gachibowli sits beside the Outer Ring Road in west Hyderabad, between HITEC City and the Financial District. Large technology campuses, apartment communities and main-road retail share the area, so shops and restaurants draw on both office staff and residents.",
+    "nearby": [
+      "Financial District",
+      "Kondapur",
+      "Raidurg"
+    ],
+    "aliases": []
+  },
+  {
+    "slug": "financial-district",
+    "name": "Financial District",
+    "intro": "The Financial District, around Nanakramguda, is home to large corporate campuses and has quick access to the Outer Ring Road. Demand is led by big offices and by the food, fitness and daily services their staff use.",
+    "nearby": [
+      "Nanakramguda",
+      "Gachibowli",
+      "Kokapet"
+    ],
+    "aliases": []
+  },
+  {
+    "slug": "kokapet",
+    "name": "Kokapet",
+    "intro": "Kokapet lies along the Outer Ring Road next to the Financial District. It has changed quickly, with new office towers and high-rise apartments going up, so check how much of a building's expected crowd has already moved in.",
+    "nearby": [
+      "Financial District",
+      "Narsingi",
+      "Gachibowli"
+    ],
+    "aliases": []
+  },
+  {
+    "slug": "hitec-city",
+    "name": "HITEC City",
+    "intro": "HITEC City is Hyderabad's best-known technology district, with established IT parks, hotels, malls and a metro station. Its maturity means steady weekday footfall, and also strong competition for good units.",
+    "nearby": [
+      "Madhapur",
+      "Knowledge City",
+      "Kondapur"
+    ],
+    "aliases": [
+      "Hitech City",
+      "Hi-Tech City"
+    ]
+  },
+  {
+    "slug": "madhapur",
+    "name": "Madhapur",
+    "intro": "Madhapur adjoins HITEC City and mixes offices, hostels, restaurants and shops in a tight grid of streets. Smaller companies and food businesses like it for its daily crowd and metro access.",
+    "nearby": [
+      "HITEC City",
+      "Jubilee Hills",
+      "Knowledge City"
+    ],
+    "aliases": []
+  },
+  {
+    "slug": "knowledge-city",
+    "name": "Knowledge City",
+    "intro": "Knowledge City is the cluster of large office parks at Raidurg, close to HITEC City and the Raidurg metro terminal. Space here is mostly large corporate floors, with food and service outlets inside the parks.",
+    "nearby": [
+      "Raidurg",
+      "HITEC City",
+      "Gachibowli"
+    ],
+    "aliases": []
+  },
+  {
+    "slug": "jubilee-hills",
+    "name": "Jubilee Hills",
+    "intro": "Jubilee Hills is one of the city's premium residential areas, with restaurants, boutiques and showrooms along its main roads. Brands choose it for its customers; parking and residential rules need early attention.",
+    "nearby": [
+      "Banjara Hills",
+      "Madhapur",
+      "Film Nagar"
+    ],
+    "aliases": []
+  },
+  {
+    "slug": "banjara-hills",
+    "name": "Banjara Hills",
+    "intro": "Banjara Hills is a central, upmarket area with hotels, hospitals, offices and luxury retail on its numbered roads. It suits brands and professional firms that want a well-known city address.",
+    "nearby": [
+      "Jubilee Hills",
+      "Ameerpet",
+      "Begumpet"
+    ],
+    "aliases": []
+  },
+  {
+    "slug": "kondapur",
+    "name": "Kondapur",
+    "intro": "Kondapur lies north of Gachibowli and HITEC City. It is popular with people who work nearby, which supports apartments to rent and everyday retail such as clinics, groceries and cafés.",
+    "nearby": [
+      "Gachibowli",
+      "HITEC City",
+      "Miyapur"
+    ],
+    "aliases": []
+  },
+  {
+    "slug": "nanakramguda",
+    "name": "Nanakramguda",
+    "intro": "Nanakramguda is the heart of the Financial District, with corporate campuses, hotels and newer retail space close to the Outer Ring Road.",
+    "nearby": [
+      "Financial District",
+      "Gachibowli",
+      "Kokapet"
+    ],
+    "aliases": []
+  },
+  {
+    "slug": "raidurg",
+    "name": "Raidurg",
+    "intro": "Raidurg, at the western end of the metro's Blue Line, connects HITEC City with Gachibowli. Large office parks dominate, and the metro makes it practical for staff travelling across the city.",
+    "nearby": [
+      "Knowledge City",
+      "HITEC City",
+      "Gachibowli"
+    ],
+    "aliases": [
+      "Raidurgam"
+    ]
+  },
+  {
+    "slug": "narsingi",
+    "name": "Narsingi",
+    "intro": "Narsingi is beside the Outer Ring Road next to Kokapet. Apartment communities have grown along with the office areas nearby, bringing demand for schools, groceries and family restaurants.",
+    "nearby": [
+      "Kokapet",
+      "Financial District",
+      "Gachibowli"
+    ],
+    "aliases": []
+  },
+  {
+    "slug": "miyapur",
+    "name": "Miyapur",
+    "intro": "Miyapur is at the north-western end of the metro's Red Line, on the Mumbai highway. Good transport and large apartment communities make it a practical choice for families and local shops.",
+    "nearby": [
+      "Madinaguda",
+      "Kukatpally",
+      "Kondapur"
+    ],
+    "aliases": []
+  },
+  {
+    "slug": "madinaguda",
+    "name": "Madinaguda",
+    "intro": "Madinaguda runs along the Mumbai highway next to Miyapur. It has large gated communities, including My Home Jewel, with supermarkets and malls on the main road.",
+    "nearby": [
+      "Miyapur",
+      "Kondapur",
+      "Kukatpally"
+    ],
+    "aliases": []
+  },
+  {
+    "slug": "kukatpally",
+    "name": "Kukatpally",
+    "intro": "Kukatpally is one of the busiest residential and shopping areas in the city, with metro stations, malls and a long stretch of main-road retail. Dense housing gives shops customers all week.",
+    "nearby": [
+      "Miyapur",
+      "Madinaguda",
+      "Ameerpet"
+    ],
+    "aliases": []
+  },
+  {
+    "slug": "ameerpet",
+    "name": "Ameerpet",
+    "intro": "Ameerpet is a central interchange where the metro's Red and Blue Lines meet, known for its training institutes. Student and commuter footfall suits food, services and value retail.",
+    "nearby": [
+      "Begumpet",
+      "Banjara Hills",
+      "Kukatpally"
+    ],
+    "aliases": []
+  },
+  {
+    "slug": "begumpet",
+    "name": "Begumpet",
+    "intro": "Begumpet is a central business area between Hyderabad and Secunderabad, with established offices, hotels and metro access. It suits firms whose clients come from both cities.",
+    "nearby": [
+      "Ameerpet",
+      "Banjara Hills"
+    ],
+    "aliases": []
+  },
+  {
+    "slug": "shamshabad",
+    "name": "Shamshabad",
+    "intro": "Shamshabad is home to Hyderabad's international airport and has Outer Ring Road and highway access. Larger plots and buildings suit logistics, institutions, large-format retail and hospitality.",
+    "nearby": [
+      "Financial District",
+      "Narsingi"
+    ],
+    "aliases": []
+  }
+]

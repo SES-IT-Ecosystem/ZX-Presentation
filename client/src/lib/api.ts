@@ -60,7 +60,7 @@ export interface AdminListing extends Listing {
   updatedAt: string;
 }
 
-export type ListingInput = Omit<Listing, "id" | "img" | "art"> & {
+export type ListingInput = Omit<Listing, "id" | "url" | "img" | "art"> & {
   published: boolean;
 };
 
@@ -71,6 +71,28 @@ export interface EnquiryInput {
   phone: string;
   details: [string, string][];
   website: string;
+}
+
+export interface ArticleInput {
+  title: string;
+  category: string;
+  summary: string;
+  author: string;
+  body: string;
+  sources: string;
+  published: boolean;
+}
+
+export interface AdminArticle extends ArticleInput {
+  slug: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface SiteSettings {
+  ga4: string;
+  google: string;
+  bing: string;
 }
 
 export const api = {
@@ -93,6 +115,18 @@ export const api = {
     body.append("photo", photo, "photo.jpg");
     return request<{ url: string }>("admin/photos", { method: "POST", body }, 90000);
   },
+
+  articles: () => request<{ articles: AdminArticle[] }>("admin/articles"),
+  saveArticle: (slug: string | null, article: ArticleInput) =>
+    post<{ slug: string }>(
+      slug ? `admin/articles/${slug}` : "admin/articles",
+      article
+    ),
+  deleteArticle: (slug: string) => post(`admin/articles/${slug}/delete`),
+
+  settings: () => request<{ settings: SiteSettings }>("admin/settings"),
+  saveSettings: (settings: SiteSettings) =>
+    post<{ settings: SiteSettings }>("admin/settings", settings),
 
   leads: () => request<{ leads: Lead[] }>("admin/leads"),
   setLeadStatus: (id: number, status: LeadStatus) =>
