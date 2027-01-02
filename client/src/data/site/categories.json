@@ -1,0 +1,463 @@
+[
+  {
+    "slug": "office-space-for-rent",
+    "name": "Office space for rent",
+    "description": "Office space for rent in Hyderabad, from single floors to entire buildings. See current options and what to check before you sign.",
+    "intro": "Offices to lease in Hyderabad, from a single floor to an entire building. Most large employers look west, around HITEC City, Gachibowli and the Financial District, while central areas suit teams that meet clients in person.",
+    "checks": [
+      "Chargeable area against usable carpet area: quotes are normally on the larger figure.",
+      "Power load and backup, and who pays for the backup.",
+      "Lock-in, notice period and yearly rent increase.",
+      "Car parking included in the rent, and the price of more.",
+      "What must be handed back when you leave."
+    ],
+    "faqs": [
+      [
+        "How is office rent quoted in Hyderabad?",
+        "Usually in rupees per square foot per month on the chargeable area. Maintenance, parking, power and GST are normally extra, so compare the full monthly cost."
+      ],
+      [
+        "What is the difference between bare shell, warm shell and furnished?",
+        "A bare shell is an empty structure. A warm shell adds basics such as air-conditioning and flooring. A furnished office is ready to work in. Each step raises the rent and lowers what you spend up front."
+      ]
+    ],
+    "match": {
+      "kind": "Commercial",
+      "intents": [
+        "offices",
+        "gcc"
+      ]
+    }
+  },
+  {
+    "slug": "commercial-property",
+    "name": "Commercial property",
+    "description": "Commercial property in Hyderabad for lease and sale: offices, retail, whole buildings and land handled by JameenX.",
+    "intro": "Every commercial property we are handling in Hyderabad right now, for lease and for sale: offices, shops, showrooms, whole buildings and open land.",
+    "checks": [
+      "Whether the approved use of the building allows your business.",
+      "Title, occupancy certificate and fire clearance.",
+      "Frontage, access and loading for your kind of trade.",
+      "The total cost over the full term, not only the rent."
+    ],
+    "faqs": [
+      [
+        "Should I lease or buy commercial property?",
+        "Leasing keeps money free and makes it easier to move. Buying suits a business that will stay put, or an investor who wants rent. We can show you both for the same need."
+      ],
+      [
+        "Can you find something that is not listed?",
+        "Yes. Send us the size, area, use and budget. Not everything we have is on the site."
+      ]
+    ],
+    "match": {
+      "kind": "Commercial"
+    }
+  },
+  {
+    "slug": "shops-for-rent",
+    "name": "Shops for rent",
+    "description": "Shops for rent in Hyderabad with current retail units, sizes and lease status, plus what shopkeepers should check first.",
+    "intro": "Ready retail units for shops, boutiques, pharmacies and everyday services. The right shop depends less on size than on who walks or drives past it, and when.",
+    "checks": [
+      "Visit at the hours you plan to trade, on a weekday and a weekend.",
+      "Where your signboard can go, and its size limit.",
+      "Parking for customers and deliveries.",
+      "Water and drainage points if your trade needs them."
+    ],
+    "faqs": [
+      [
+        "What should I ask before renting a shop?",
+        "Ask about the deposit, lock-in, yearly increase, maintenance, signage rules, trading hours and whether your trade is allowed in the building."
+      ],
+      [
+        "Can I take part of a larger unit?",
+        "Sometimes. Listings that show a size range can usually be divided. Ask us about the one you like."
+      ]
+    ],
+    "match": {
+      "kind": "Commercial",
+      "intents": [
+        "retail"
+      ],
+      "types": [
+        "Retail space"
+      ]
+    }
+  },
+  {
+    "slug": "retail-space-for-lease",
+    "name": "Retail space for lease",
+    "description": "Retail space for lease in Hyderabad for brands and franchises: high-street units, large-format buildings and open plots.",
+    "intro": "Space for brands and franchises that are expanding, including large-format buildings and open plots that can be built to suit.",
+    "checks": [
+      "Catchment: who lives and works within a short drive.",
+      "Competing and complementary brands nearby.",
+      "Floor loading, ceiling height and column spacing.",
+      "Exclusivity, sub-leasing and franchise transfer terms."
+    ],
+    "faqs": [
+      [
+        "What lease length do retail brands take?",
+        "Brands that invest in a fit-out usually want a long term with a shorter lock-in on their side. The balance is negotiated property by property."
+      ],
+      [
+        "Do landlords accept revenue share?",
+        "Some do, often as a minimum rent or a share of sales, whichever is higher. It depends on the landlord and the brand."
+      ]
+    ],
+    "match": {
+      "kind": "Commercial",
+      "intents": [
+        "retail"
+      ]
+    }
+  },
+  {
+    "slug": "it-park-leasing",
+    "name": "IT park leasing",
+    "description": "Space in Hyderabad IT parks for companies, food outlets and services, with guidance on access, hours and approvals.",
+    "intro": "Space inside Hyderabad's IT parks, for the companies that work there and for the food, retail and service outlets that look after their staff.",
+    "checks": [
+      "Whether the park is an SEZ, which limits who can operate there.",
+      "Access rules for staff, customers and suppliers.",
+      "Working days: footfall can drop sharply at weekends.",
+      "Approvals the park needs before any fit-out."
+    ],
+    "faqs": [
+      [
+        "Can an outside business open in an IT park?",
+        "Often, yes. Food courts, cafés, salons, pharmacies and daycare are common. The park or its operator must approve the use, and SEZ buildings have extra rules."
+      ],
+      [
+        "How do I judge the customer base?",
+        "Ask for current occupied seats, not building capacity, and how many days a week people attend."
+      ]
+    ],
+    "match": {
+      "kind": "Commercial",
+      "intents": [
+        "offices",
+        "gcc",
+        "retail"
+      ],
+      "words": "\\bIT park|tech park|software park"
+    }
+  },
+  {
+    "slug": "food-court-space",
+    "name": "Food court space",
+    "description": "Food court space for rent in Hyderabad, including counters in corporate IT parks, with the kitchen and approval questions to ask.",
+    "intro": "Food court counters and food outlets, including space in corporate IT parks where most trade comes at breakfast, lunch and tea.",
+    "checks": [
+      "Whether cooking is allowed, or only heating and assembly.",
+      "Exhaust, water, drainage and gas arrangements.",
+      "Number of occupied seats, and how many counters share them.",
+      "Who handles seating, cleaning and billing."
+    ],
+    "faqs": [
+      [
+        "Is cooking allowed in an IT park food court?",
+        "It varies. Some counters allow full cooking with exhaust and fire approval. Others allow only electric equipment or food prepared elsewhere. Confirm it in writing before you pay a deposit."
+      ],
+      [
+        "What licences does a food counter need?",
+        "An FSSAI licence and a local trade licence are the usual starting points, along with GST registration where it applies. Check the current rules for your outlet."
+      ],
+      [
+        "Is revenue sharing possible?",
+        "It can be. Some operators charge fixed rent, some a share of sales and some a mix."
+      ]
+    ],
+    "match": {
+      "kind": "Commercial",
+      "intents": [
+        "offices",
+        "gcc",
+        "retail"
+      ],
+      "words": "food court|food counter|food outlet|cafeteria|idli|dosa|tiffin"
+    }
+  },
+  {
+    "slug": "kiosk-space",
+    "name": "Kiosk space",
+    "description": "Kiosk space for rent in Hyderabad IT parks, malls and office buildings for tea, coffee, snacks and services.",
+    "intro": "Small-footprint space for tea, coffee, snacks, phone accessories and services in IT parks, malls and office lobbies.",
+    "checks": [
+      "Exact size and position, marked on a plan.",
+      "Power load, and whether water is available.",
+      "Storage and overnight security.",
+      "Whether another kiosk may sell the same thing."
+    ],
+    "faqs": [
+      [
+        "How much space does a kiosk need?",
+        "Many run in under 100 square feet, but check storage and queue space as well as the counter itself."
+      ],
+      [
+        "Are kiosk agreements different from shop leases?",
+        "Often. Many are shorter licences rather than leases, with the right to move you within the building. Read that clause carefully."
+      ]
+    ],
+    "match": {
+      "kind": "Commercial",
+      "intents": [
+        "offices",
+        "gcc",
+        "retail"
+      ],
+      "words": "kiosk"
+    }
+  },
+  {
+    "slug": "restaurant-space",
+    "name": "Restaurant space",
+    "description": "Restaurant and café space for lease in Hyderabad, with current options and the kitchen, parking and licence checks that matter.",
+    "intro": "Space that suits restaurants, cafés and dining concepts, from units in busy commercial areas to open plots for a destination restaurant.",
+    "checks": [
+      "A legal route for the kitchen exhaust.",
+      "Water supply, drainage and a grease trap.",
+      "Power load and gas.",
+      "Evening parking, and neighbours above the kitchen.",
+      "Fire approval for your number of seats."
+    ],
+    "faqs": [
+      [
+        "What makes a unit suitable for a restaurant?",
+        "Exhaust, drainage, power and parking. They are costly or impossible to add later, so check them before rent."
+      ],
+      [
+        "Can I run a cloud kitchen from a commercial unit?",
+        "Usually, if the approved use, exhaust and fire rules allow it. Frontage matters less, so a cheaper unit may do."
+      ]
+    ],
+    "match": {
+      "kind": "Commercial",
+      "intents": [
+        "offices",
+        "gcc",
+        "retail"
+      ],
+      "words": "restaurant|caf[eé]|dining|F&B"
+    }
+  },
+  {
+    "slug": "salon-space",
+    "name": "Salon space",
+    "description": "Salon and spa space for rent in Hyderabad, with what to check on water, drainage, frontage and building rules.",
+    "intro": "Units that suit salons, spas and wellness studios, where regular local customers matter more than passing crowds.",
+    "checks": [
+      "Water points and drainage for every wash station.",
+      "Hot water and power load.",
+      "Privacy, ventilation and a lift if you are not on the ground floor.",
+      "Building rules on weekend and evening hours."
+    ],
+    "faqs": [
+      [
+        "Does a salon need a ground-floor unit?",
+        "Not always. A first floor with a lift and clear signage can work well and usually costs less."
+      ],
+      [
+        "Are IT parks good for salons?",
+        "They can be, because customers come between meetings. Check weekend access, which is when many salons are busiest."
+      ]
+    ],
+    "match": {
+      "kind": "Commercial",
+      "intents": [
+        "offices",
+        "gcc",
+        "retail"
+      ],
+      "words": "salon|\\bspa\\b|beauty"
+    }
+  },
+  {
+    "slug": "gcc-office-space",
+    "name": "GCC office space",
+    "description": "GCC office space in Hyderabad for global capability centres, with guidance on seats, growth, power and lease terms.",
+    "intro": "Offices for global capability centres, where the first lease has to work for the team you will have in three years as well as the one you hire this quarter.",
+    "checks": [
+      "Room to grow in the same building, and a right of first refusal.",
+      "Grade of building, floor plate and seats per floor.",
+      "Power, data and backup to your global standard.",
+      "SEZ or non-SEZ, with advice from your tax team."
+    ],
+    "faqs": [
+      [
+        "Should a new GCC start in a managed office?",
+        "Many do. It is quicker and needs less money up front. A conventional lease often costs less per seat once the team is large and stable."
+      ],
+      [
+        "How do I estimate the space for a team?",
+        "Multiply seats by the space per seat you want, then add meeting rooms and common areas. Ask for a test-fit drawing before you commit."
+      ]
+    ],
+    "match": {
+      "kind": "Commercial",
+      "intents": [
+        "offices",
+        "gcc",
+        "retail"
+      ],
+      "words": "\\bGCC\\b|capability cent",
+      "anyIntent": "gcc"
+    }
+  },
+  {
+    "slug": "managed-offices",
+    "name": "Managed offices",
+    "description": "Managed and plug-and-play offices in Hyderabad priced per seat, with what is included and when they make sense.",
+    "intro": "Furnished offices run by an operator and priced per seat, for teams that want to start quickly without building their own.",
+    "checks": [
+      "What the seat price includes: meeting rooms, parking, internet, power.",
+      "Minimum seats and term.",
+      "Charges for extended hours and weekends.",
+      "Cost and notice for adding or giving up seats."
+    ],
+    "faqs": [
+      [
+        "What is the difference between managed and coworking space?",
+        "A managed office is private to your company and set up for you. Coworking is shared with other companies."
+      ],
+      [
+        "When is a managed office the better choice?",
+        "When you need to move quickly, your headcount is uncertain, or you do not want to spend on a fit-out."
+      ]
+    ],
+    "match": {
+      "kind": "Commercial",
+      "intents": [
+        "offices",
+        "gcc",
+        "retail"
+      ],
+      "types": [
+        "Managed workspace"
+      ]
+    }
+  },
+  {
+    "slug": "showrooms-for-rent",
+    "name": "Showrooms for rent",
+    "description": "Showrooms for rent in Hyderabad for vehicles, furniture, jewellery and lifestyle brands, with frontage and access checks.",
+    "intro": "Larger units with frontage for vehicles, furniture, jewellery and lifestyle brands, where being seen from the road does much of the selling.",
+    "checks": [
+      "Clear glass frontage and its exact width.",
+      "Ceiling height and floor loading.",
+      "Access for vehicles and large deliveries.",
+      "Median gaps and service roads that help or block visitors."
+    ],
+    "faqs": [
+      [
+        "What size is a typical showroom?",
+        "It depends on the product. Jewellery may need under 2,000 square feet, while cars and furniture often need several times that."
+      ],
+      [
+        "Is a corner unit worth more?",
+        "Usually, because it is seen from two roads. Check that the signage rules let you use both sides."
+      ]
+    ],
+    "match": {
+      "kind": "Commercial",
+      "intents": [
+        "offices",
+        "gcc",
+        "retail"
+      ],
+      "words": "showroom"
+    }
+  },
+  {
+    "slug": "flats-for-rent",
+    "name": "Flats for rent",
+    "description": "Flats for rent in Hyderabad, with current apartments and the deposit, maintenance and community questions to ask.",
+    "intro": "Apartments to rent in Hyderabad, including gated communities close to the western office areas.",
+    "checks": [
+      "Deposit, notice period and yearly increase.",
+      "Maintenance: included in the rent or paid separately.",
+      "Water supply and power backup.",
+      "Community rules on tenants, pets and parking."
+    ],
+    "faqs": [
+      [
+        "What papers do tenants need?",
+        "Landlords usually ask for identity proof, employment details and a signed rental agreement. Many also ask for police verification."
+      ],
+      [
+        "Who pays the maintenance?",
+        "It varies, so settle it before you agree the rent and have it written into the agreement."
+      ]
+    ],
+    "match": {
+      "kind": "Residential",
+      "intents": [
+        "rent"
+      ],
+      "types": [
+        "Apartment"
+      ]
+    }
+  },
+  {
+    "slug": "villas-for-rent",
+    "name": "Villas for rent",
+    "description": "Villas for rent in Hyderabad, with current homes and what families should check on upkeep, security and commute.",
+    "intro": "Villas and independent homes to rent, for families who want more space than an apartment gives.",
+    "checks": [
+      "Who looks after the garden, pool and exterior.",
+      "Security and staff arrangements.",
+      "Water storage and backup power for the whole house.",
+      "The commute at the time you will travel."
+    ],
+    "faqs": [
+      [
+        "Are villas in gated communities more expensive?",
+        "Often, because security and shared amenities are included. Compare the total with maintenance added."
+      ],
+      [
+        "Can a company lease a villa for staff?",
+        "Many owners accept company leases. Check that the community allows it."
+      ]
+    ],
+    "match": {
+      "kind": "Residential",
+      "intents": [
+        "rent"
+      ],
+      "types": [
+        "Villa"
+      ]
+    }
+  },
+  {
+    "slug": "property-for-sale",
+    "name": "Property for sale",
+    "description": "Property for sale in Hyderabad: apartments and commercial units, with asking prices, areas and what to verify before paying.",
+    "intro": "Homes and commercial units for sale in Hyderabad, with the asking price and area for each where the owner has shared them.",
+    "checks": [
+      "Title, encumbrance certificate and approved plans.",
+      "RERA registration where it applies.",
+      "Carpet area against the area you are charged for.",
+      "Dues on tax, maintenance and utilities.",
+      "Stamp duty, registration and any GST on top of the price."
+    ],
+    "faqs": [
+      [
+        "What does pre-leased mean?",
+        "The property is sold with a tenant in place, so rent starts from the day you own it. Read the lease: the remaining term matters as much as the rent."
+      ],
+      [
+        "Should I use my own lawyer?",
+        "Yes. Have an independent lawyer check title and approvals before you pay more than a token amount."
+      ]
+    ],
+    "match": {
+      "intents": [
+        "buy",
+        "sale"
+      ]
+    }
+  }
+]

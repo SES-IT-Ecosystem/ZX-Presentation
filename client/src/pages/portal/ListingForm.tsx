@@ -57,6 +57,9 @@ const blank = {
   ideal: "",
   facts: "",
   rows: [] as [string, string][],
+  faqs: [] as [string, string][],
+  verified: "",
+  video: "",
   imgs: [] as string[],
   imgPos: "",
   published: true,
@@ -86,6 +89,9 @@ const toFields = (p: AdminListing): Fields => ({
   ideal: str(p.ideal),
   facts: p.facts.join("\n"),
   rows: p.rows ?? [],
+  faqs: p.faqs ?? [],
+  verified: str(p.verified),
+  video: str(p.video),
   imgs: p.imgs ?? [],
   imgPos: str(p.imgPos),
   published: p.published,
@@ -396,6 +402,10 @@ export const ListingForm: React.FC<{ explain: (e: unknown) => string }> = ({
             value={f.ideal}
             onChange={(e) => set({ ideal: e.target.value })}
           />
+          <p className="hint after">
+            Words such as food court, kiosk, restaurant, IT park, salon or
+            showroom also put the listing on that page of the website.
+          </p>
           <p className="label">Extra details (optional)</p>
           {f.rows.map((row, i) => (
             <div key={i} className="detail-row">
@@ -403,7 +413,11 @@ export const ListingForm: React.FC<{ explain: (e: unknown) => string }> = ({
                 <input
                   key={name}
                   aria-label={`${name} ${i + 1}`}
-                  placeholder={col === 0 ? "Floor" : "Ground floor"}
+                  placeholder={
+                    col === 0
+                      ? "Floor, maintenance, nearest metro…"
+                      : "Ground floor"
+                  }
                   maxLength={col === 0 ? 80 : 300}
                   value={row[col]}
                   onChange={(e) =>
@@ -435,6 +449,69 @@ export const ListingForm: React.FC<{ explain: (e: unknown) => string }> = ({
             onClick={() => set({ rows: [...f.rows, ["", ""]] })}
           >
             + Add a detail
+          </button>
+          <div className="form-grid checked">
+            {input(
+              "verified",
+              "Details last verified on (optional)",
+              { type: "date" },
+              "Shown to visitors, so change it each time you check with the owner."
+            )}
+            {input(
+              "video",
+              "Video link (optional)",
+              { type: "url", maxLength: 300, placeholder: "https://youtu.be/…" }
+            )}
+          </div>
+        </fieldset>
+
+        <fieldset className="card">
+          <legend>Questions and answers (optional)</legend>
+          <p className="hint after">
+            For example: is revenue sharing available, is cooking allowed, how
+            many food outlets are there. Price, area, location and visits are
+            answered on the page automatically.
+          </p>
+          {f.faqs.map((faq, i) => {
+            const change = (col: 0 | 1, value: string) =>
+              set({
+                faqs: f.faqs.map((old, n): [string, string] =>
+                  n !== i ? old : col === 0 ? [value, old[1]] : [old[0], value]
+                ),
+              });
+            return (
+              <div key={i} className="faq-row">
+                <input
+                  aria-label={`Question ${i + 1}`}
+                  placeholder="Is cooking allowed?"
+                  maxLength={200}
+                  value={faq[0]}
+                  onChange={(e) => change(0, e.target.value)}
+                />
+                <textarea
+                  aria-label={`Answer ${i + 1}`}
+                  rows={2}
+                  maxLength={1000}
+                  value={faq[1]}
+                  onChange={(e) => change(1, e.target.value)}
+                />
+                <button
+                  type="button"
+                  className="text-btn danger"
+                  aria-label={`Remove question ${i + 1}`}
+                  onClick={() => set({ faqs: f.faqs.filter((_, n) => n !== i) })}
+                >
+                  Remove
+                </button>
+              </div>
+            );
+          })}
+          <button
+            type="button"
+            className="btn outline"
+            onClick={() => set({ faqs: [...f.faqs, ["", ""]] })}
+          >
+            + Add a question
           </button>
         </fieldset>
 

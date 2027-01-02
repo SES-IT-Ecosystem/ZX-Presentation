@@ -4,7 +4,10 @@ import { readFileSync } from "fs";
 import path from "path";
 
 // https://vitejs.dev/config/
-export default defineConfig(() => ({
+export default defineConfig(({ isSsrBuild }) => ({
+  // The server build only exists to turn pages into HTML (scripts/prerender.mjs).
+  build: { copyPublicDir: !isSsrBuild },
+  ssr: { noExternal: true },
   server: {
     host: "::",
     port: 8080,

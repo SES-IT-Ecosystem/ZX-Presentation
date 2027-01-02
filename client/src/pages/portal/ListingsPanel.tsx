@@ -74,6 +74,11 @@ export const ListingsPanel: React.FC<{ explain: (e: unknown) => string }> = ({
             {p.published ? "On website" : "Hidden"}
           </span>
           <div className="row-actions">
+            {p.published && p.url && (
+              <a className="text-btn" href={p.url} target="_blank" rel="noreferrer">
+                View
+              </a>
+            )}
             <Link className="btn outline" to={`/admin/listings/${p.id}`}>
               Edit
             </Link>

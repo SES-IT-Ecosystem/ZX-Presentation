@@ -1,14 +1,7 @@
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Twitterbot
-Allow: /
-
-User-agent: facebookexternalhit
-Allow: /
-
+# Open to every search engine and AI assistant, including Googlebot, Bingbot
+# and OAI-SearchBot. Only the admin portal is off limits.
 User-agent: *
-Allow: /
+Disallow: /admin
+Disallow: /api/
+
+Sitemap: https://jameenx.com/sitemap.xml

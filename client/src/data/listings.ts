@@ -5,6 +5,8 @@ export type PropertyIntent = "buy" | "rent" | "offices" | "gcc" | "retail" | "sa
 
 export interface Listing {
   id: string;
+  /** Permanent address, set by the server. */
+  url?: string;
   kind: PropertyKind;
   intent: PropertyIntent;
   type: string;
@@ -27,6 +29,11 @@ export interface Listing {
   status: string;
   ideal?: string;
   desc: string;
+  /** Question and answer pairs written by the team. */
+  faqs?: [string, string][];
+  /** Date the details were last checked, YYYY-MM-DD. */
+  verified?: string;
+  video?: string;
 }
 
 export const locs = [
@@ -89,36 +96,3 @@ export const badgeText = (p: Listing): string =>
     : p.intent === "rent"
       ? "FOR RENT"
       : "FOR LEASE";
-
-export interface InsightArticle {
-  category: string;
-  title: string;
-  summary: string;
-}
-
-export const articles: InsightArticle[] = [
-  {
-    category: "Hyderabad Explained",
-    title: "How to compare neighbourhoods",
-    summary:
-      "Compare commuting time, infrastructure, amenities, total costs and property documentation before choosing a location.",
-  },
-  {
-    category: "Commercial Real Estate",
-    title: "Choosing a 100-seat GCC office",
-    summary:
-      "Consider chargeable area, seat density, connectivity, power, fit-out costs, lease terms and expansion needs.",
-  },
-  {
-    category: "NRI Investment",
-    title: "Understanding rental yield",
-    summary:
-      "Gross yield is annual rent divided by acquisition cost; net yield accounts for vacancy and operating expenses. Actual returns vary.",
-  },
-  {
-    category: "Property Management",
-    title: "Managing a home from abroad",
-    summary:
-      "Agree inspection frequency, maintenance approvals, tenant handling and reporting before engaging a property manager.",
-  },
-];

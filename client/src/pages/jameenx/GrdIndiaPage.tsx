@@ -60,7 +60,12 @@ export const GrdIndiaPage: React.FC = () => (
     >
       <div className="video-showcase" style={{ marginBottom: 32 }}>
         <div className="video-frame">
-          <video controls playsInline preload="metadata">
+          <video
+            controls
+            playsInline
+            preload="none"
+            poster="/assets/img/golden-nirvan-poster.webp"
+          >
             <source src={GOLDEN_NIRVAN_VIDEO_SRC} type="video/mp4" />
             Your browser does not support the video tag.
           </video>

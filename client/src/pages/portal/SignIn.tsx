@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { api } from "../../lib/api";
 
 const Card: React.FC<{ title: string; children: React.ReactNode }> = ({
@@ -8,7 +8,7 @@ const Card: React.FC<{ title: string; children: React.ReactNode }> = ({
 }) => (
   <main className="portal-login">
     <div className="card form-card">
-      <img src="/assets/img/logo-header.jpg" alt="JameenX" />
+      <img src="/assets/img/logo-header.webp" alt="JameenX" />
       <h1>{title}</h1>
       {children}
     </div>
@@ -93,7 +93,8 @@ export const SignIn: React.FC<{ configured: boolean; onDone: () => void }> = ({
 };
 
 export const SetPassword: React.FC<{ onDone: () => void }> = ({ onDone }) => {
-  const { token = "" } = useParams();
+  // After the #, so the token never reaches the server logs.
+  const token = useLocation().hash.slice(1);
   const navigate = useNavigate();
   const [password, setPassword] = useState("");
   const [again, setAgain] = useState("");
